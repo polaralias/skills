@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/polaralias/rke",
-  "sourceCommit": "e4c658b7111ef0a41acd7de5cc1f0d53eaadc08a",
+  "sourceCommit": "e79ead9f979f3deb487e1f118d0d4b7c7673f7d5",
   "runtimePackage": "@polaralias/rke",
-  "runtimeVersion": "0.1.0",
+  "runtimeVersion": "0.2.0",
   "skillPath": "skills/engineering-workflow",
-  "skillVersion": "6.3.0",
-  "skillDigest": "58e793a145514a1a32b363ad62f904edc9392e7810159cc1ac57111b6f2247b4",
+  "skillVersion": "6.3.1",
+  "skillDigest": "3834751a211f43599fa2f98436aea4647764d7fc6efb8f9d65877f4d4474c88c",
   "status": "committed",
   "authority": "synchronized-mirror"
 }
