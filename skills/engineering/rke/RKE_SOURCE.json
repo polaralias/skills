@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/polaralias/rke",
-  "sourceCommit": "e79ead9f979f3deb487e1f118d0d4b7c7673f7d5",
+  "sourceCommit": "d37c2b8746f5a88add4ea34eab322e670dcc1728",
   "runtimePackage": "@polaralias/rke",
   "runtimeVersion": "0.2.0",
   "skillPath": ".agents/skills/rke",

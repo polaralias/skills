@@ -23,8 +23,8 @@
         "skills/engineering/rke/references/managed-workspaces.md"
       ],
       "verified": {
-        "verifiedAt": "2026-11-29T16:30:54.410Z",
-        "evidence": "Reviewed the mirror changes against the exact RKE source, integrated CLI and MCP operation registry, tracker implementation and installed Tasks checks. Updated the architecture to record the integrated TypeScript runtime and independent format ownership.",
+        "verifiedAt": "2026-11-29T16:35:38.343Z",
+        "evidence": "Reviewed the regenerated source provenance against the final RKE build verification fix and confirmed unchanged runtime and skill content. The integrated runtime and independent OKF format ownership remain as documented.",
         "sourceIdentities": [
           {
             "path": "AGENTS.md",
@@ -100,7 +100,7 @@
           },
           {
             "path": "skills/engineering/engineering-workflow/RKE_SOURCE.json",
-            "sha256": "f2f86c9ff351f7c1474ada23250fc068c9b5866bde188a3371aa16c7dfcdc3c9"
+            "sha256": "c962bc28891ab2f1c65ad41e7f82400e309d1894fb31a9fb7028b742734c2ec5"
           },
           {
             "path": "skills/engineering/engineering-workflow/SKILL.md",
@@ -136,7 +136,7 @@
           },
           {
             "path": "skills/engineering/rke/RKE_SOURCE.json",
-            "sha256": "3a6984a2449f42fca25c8b12f456071a7cb8ab4d64985ddc93faaaeb03c21447"
+            "sha256": "4c51449b478404ba4568398f37342035617be91aea09ead631ec2a15b6689bf4"
           },
           {
             "path": "skills/engineering/rke/SKILL.md",
@@ -150,5 +150,5 @@
       }
     }
   ],
-  "revision": 57
+  "revision": 58
 }
