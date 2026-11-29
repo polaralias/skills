@@ -44,6 +44,8 @@ The [reference map](../../skills/engineering/engineering-workflow/references/ref
 
 ## Optional runtime adapter
 
+The runtime includes a TypeScript implementation of OKF Tasks. The CLI, MCP and Repository and Tasks workspace use the integrated engine for portable task records, tracker relationships and migration. The independent OKF Tasks project owns the format and its standalone reference implementation.
+
 The [capability-to-method map](../../skills/engineering/rke/references/capability-map.md) relates every runtime facility to its EWF reference and former specialist name. Session continuity supports handoff/LHO and pickup/LPK; persisted phases and gates support absorbed EWO coordination. Federation, readers, cached explanations and host/runtime qualification are conditional extensions rather than extra mandatory methods.
 
 For explicitly selected multi-repository work, [EWF agrees the participating repositories and one aggregate owner](../../skills/engineering/engineering-workflow/SKILL.md#work-spanning-repositories) for findings and continuation state. Repository-specific knowledge and execution records retain their existing owners. Optional [RKE managed workspaces](../../skills/engineering/rke/references/managed-workspaces.md) can place the aggregate owner at a chosen location, including a host project root, while member repositories and caller allow-roots retain independent boundaries. Ordinary single-repository work stays local; the catalogue installs skill instructions, not executable runtime code.
