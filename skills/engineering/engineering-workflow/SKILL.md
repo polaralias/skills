@@ -4,8 +4,8 @@ description: Use when the user asks to understand or explain repository code or 
 license: Proprietary. license.txt has complete terms
 metadata:
   author: James Whelan
-  version: 6.3.0
-  updated: '2026-10-19'
+  version: 6.3.1
+  updated: '2026-11-29'
 ---
 
 # Engineering Workflow

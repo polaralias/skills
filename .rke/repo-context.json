@@ -23,8 +23,8 @@
         "skills/engineering/rke/references/managed-workspaces.md"
       ],
       "verified": {
-        "verifiedAt": "2026-10-20T08:30:28.737Z",
-        "evidence": "Incremental source review: EWF 6.3 keeps one explicit multi-repository aggregate owner; adapter 1.3 describes arbitrary owner placement and independent member/caller boundaries. Both source mirrors match RKE e4c658b byte-for-byte, and ZIP extraction/package checks pass. Unchanged methodology and RTL ownership claims retain the existing source-reviewed evidence; no model/host/effectiveness pass is asserted. VERSION 13.3 includes both skill additions and the tested ZIP release-owner classification correction.",
+        "verifiedAt": "2026-11-29T16:35:38.343Z",
+        "evidence": "Reviewed the regenerated source provenance against the final RKE build verification fix and confirmed unchanged runtime and skill content. The integrated runtime and independent OKF format ownership remain as documented.",
         "sourceIdentities": [
           {
             "path": "AGENTS.md",
@@ -36,7 +36,7 @@
           },
           {
             "path": "docs/knowledge/engineering-workflow-architecture.md",
-            "sha256": "0c105275ccb8e862370fc182fddd895e382a695ca3e10201dd3fdcbfa5e60563"
+            "sha256": "788e665157744d26e7dd35cb770e2c2631217740e897b6a594b8fb5e569a4cb3"
           },
           {
             "path": "README.md",
@@ -100,11 +100,11 @@
           },
           {
             "path": "skills/engineering/engineering-workflow/RKE_SOURCE.json",
-            "sha256": "00d2026846dc26f30f2e23523a836f8538d9578459d76c4e9b21c5a28658022e"
+            "sha256": "c962bc28891ab2f1c65ad41e7f82400e309d1894fb31a9fb7028b742734c2ec5"
           },
           {
             "path": "skills/engineering/engineering-workflow/SKILL.md",
-            "sha256": "d37158a2a472a175a2d07545c901d2b1db59218cff39c6edccbab151682e5bc8"
+            "sha256": "3e9316dce404e042395fe65646fef5f04208bea7ed44847ca8a92716bacc47c7"
           },
           {
             "path": "skills/engineering/repo-task-lifecycle/references/task-record-contract.md",
@@ -128,7 +128,7 @@
           },
           {
             "path": "skills/engineering/rke/references/documentation-lifecycle.md",
-            "sha256": "32cc418797b71c9a101f80bde997fa113052246e3343f14e32e694f872e4e79a"
+            "sha256": "60112013db901ff85ece97148b20d53d9b3794784bce4a55ffe9531ce85a75ea"
           },
           {
             "path": "skills/engineering/rke/references/managed-workspaces.md",
@@ -136,19 +136,19 @@
           },
           {
             "path": "skills/engineering/rke/RKE_SOURCE.json",
-            "sha256": "2ebc75dcac394ff3c449d75fa77d5d3bb4603d570f2866478f0e4bda056d0a6f"
+            "sha256": "4c51449b478404ba4568398f37342035617be91aea09ead631ec2a15b6689bf4"
           },
           {
             "path": "skills/engineering/rke/SKILL.md",
-            "sha256": "cc56c36113e666b2d3864a0e7087f4419e5e33ee195fcae710981cd690aa6b4e"
+            "sha256": "c3ffc03dae118d7b1e90e48d5735e3ed2fb4e3a1252c654817b390697e89b49a"
           },
           {
             "path": "VERSION",
-            "sha256": "bb6aade8c4ca40cae9cb1be8abe12377f651fccd82954af74ec61703b6608fc5"
+            "sha256": "4ee0fece9057d4b765ccf2e46edfd3eee62530239a11ab13a17a1669382b9b31"
           }
         ]
       }
     }
   ],
-  "revision": 56
+  "revision": 58
 }
