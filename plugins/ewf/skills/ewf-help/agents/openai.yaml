@@ -1,7 +1,7 @@
 interface:
   display_name: "EWF Help"
   short_description: "Explore EWF skills and choose what to use next"
-  default_prompt: "Use $ewf-help to list the current EWF skills with brief examples and recommend the next skill from this conversation."
+  default_prompt: "Use $ewf-help to recommend the next skill from this conversation and explain why."
   icon_small: "assets/icon.svg"
   icon_large: "assets/icon.svg"
 

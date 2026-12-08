@@ -153,9 +153,9 @@ def build_routing_families(entries: list[tuple[str, str, str, int]]) -> str:
                 "For material repository engineering, select the EWF plugin skill that matches "
                 "the requested outcome. Use `ewf-comprehension` for explanations of code, behaviour "
                 "or diffs. Simple document wording and trivial inspection stay outside EWF. "
-                "Follow the consuming repository's instructions and declared tools. EWF works without "
-                "RKE or OKF Tasks. Select the separate `rke` adapter or `repo-task-lifecycle` "
-                "capability when the project or user calls for them. Use `repo-setup` for repository bootstrap. "
+                "Follow the consuming repository's instructions and declared tools. "
+                "Select `repo-task-lifecycle` "
+                "when the project or user calls for OKF Tasks. Use `repo-setup` for repository bootstrap. "
                 "The plugin README and `INDEX.md` list the outcome-based routes."
             )
         else:

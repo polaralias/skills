@@ -52,6 +52,8 @@ def test_plugin_skill_is_included_in_base_ref_version_check(tmp_path):
     skill = tmp_path / "plugins/ewf/skills/ewf-example"
     skill.mkdir(parents=True)
     (skill / "SKILL.md").write_text("---\nmetadata:\n  version: 1.0.0\n---\n")
+    plugin = tmp_path / "plugins/ewf"
+    write_plugin_versions(plugin, "1.0.0", "1.0.0")
     version.write_text("11.0.0\n")
     result = subprocess.run(
         [sys.executable, str(script), "--base-ref", "HEAD"],
@@ -62,3 +64,37 @@ def test_plugin_skill_is_included_in_base_ref_version_check(tmp_path):
     report = json.loads(result.stdout)
     assert report["required_bump"] == "major"
     assert [entry["skill"] for entry in report["changed_skills"]] == ["plugins/ewf/skills/ewf-example"]
+
+def write_plugin_versions(plugin, package_version, codex_version):
+    codex = plugin / ".codex-plugin"
+    codex.mkdir(parents=True, exist_ok=True)
+    (plugin / "plugin.json").write_text(json.dumps({"version": package_version}))
+    (codex / "plugin.json").write_text(json.dumps({"version": codex_version}))
+
+
+def test_shared_reference_change_requires_a_new_installable_version(tmp_path):
+    script = Path(__file__).resolve().parents[1] / "validate_release_version.py"
+    plugin = tmp_path / "plugins/ewf"
+    write_plugin_versions(plugin, "1.0.0", "1.0.0")
+    reference = plugin / "references" / "recovery.md"
+    reference.parent.mkdir()
+    reference.write_text("Original guidance")
+    (tmp_path / "VERSION").write_text("11.0.0")
+    for args in (["init"], ["add", "."], ["-c", "user.name=Test", "-c",
+                 "user.email=test@example.invalid", "commit", "-m", "Baseline"]):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+    reference.write_text("Corrected guidance")
+    (tmp_path / "VERSION").write_text("11.0.1")
+    command = [sys.executable, str(script), "--base-ref", "HEAD"]
+
+    def validate():
+        return subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
+
+    stale = validate()
+    assert stale.returncode and "must advance beyond 1.0.0" in stale.stderr
+    write_plugin_versions(plugin, "1.0.1", "1.0.0")
+    mismatch = validate()
+    assert mismatch.returncode and "manifest versions must match" in mismatch.stderr
+    write_plugin_versions(plugin, "1.0.1", "1.0.1")
+    valid = validate()
+    assert valid.returncode == 0, valid.stderr

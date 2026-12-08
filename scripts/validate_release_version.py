@@ -92,6 +92,32 @@ def diff_entries(previous_tag: str, *, include_worktree: bool = False) -> list[t
     return entries
 
 
+def validate_changed_plugins(base: str, entries: list[tuple[str, list[str]]]) -> None:
+    """Check the installable package version for every changed plugin tree."""
+    roots = set()
+    for _, paths in entries:
+        for path in paths:
+            parts = PurePosixPath(path).parts
+            if len(parts) >= 3 and parts[0] == "plugins":
+                roots.add(Path(*parts[:2]))
+
+    for root in sorted(roots):
+        if not root.exists():
+            continue  # Removed packages have no version to publish.
+        manifest = root / "plugin.json"
+        current = json.loads(manifest.read_text(encoding="utf-8"))["version"]
+        version = parse_semver(current)
+        codex = root / ".codex-plugin" / "plugin.json"
+        if json.loads(codex.read_text(encoding="utf-8"))["version"] != current:
+            raise ValueError(f"{root}: plugin manifest versions must match")
+
+        if not run_git("ls-tree", base, "--", manifest.as_posix()):
+            continue  # First release of this plugin.
+        previous = json.loads(run_git("show", f"{base}:{manifest.as_posix()}"))["version"]
+        if version <= parse_semver(previous):
+            raise ValueError(f"{root}: plugin version {current} must advance beyond {previous}")
+
+
 def validate_repo_version(current_tag: str | None, *, base_ref: str | None = None) -> dict[str, object]:
     version_text = Path("VERSION").read_text(encoding="utf-8").strip()
     current_version = parse_semver(version_text)
@@ -116,6 +142,7 @@ def validate_repo_version(current_tag: str | None, *, base_ref: str | None = Non
         raise ValueError(f"VERSION {version_text} must advance beyond {previous_tag}")
 
     entries = diff_entries(previous_tag, include_worktree=base_ref is not None)
+    validate_changed_plugins(previous_tag, entries)
     changed_skill_dirs: set[str] = set()
     rename_or_surface_change = False
     notes: list[str] = []

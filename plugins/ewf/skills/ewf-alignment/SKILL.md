@@ -5,7 +5,7 @@ license: Proprietary. license.txt has complete terms
 metadata:
   author: James Whelan
   version: 1.0.0
-  updated: '2026-11-27'
+  updated: '2026-12-08'
 ---
 
 # Alignment
@@ -49,6 +49,6 @@ Use a compact disposition for each relevant lane:
 
 Call the requested work complete only when its actual obligations are met. Report unfinished work and the next owner/action instead of overstating readiness. A failed required validator blocks the corresponding closure claim; it does not justify hiding unrelated progress. Mention pending external tracker or release action separately.
 
-When ending with unfinished work, write the `ewf-handoff` after aligning known truth. The handoff preserves continuation; it cannot replace the task, canonical docs, validation, or final causal explanation. A follow-up that exposes a real implementation, decision, documentation, or task gap reopens only affected work and this reconciliation after correction.
+When ending with unfinished work, pass the reviewed revision, relevant working-tree changes, validation evidence and open obligations to `ewf-handoff` once. The handoff preserves continuation; it cannot replace the task, canonical docs, validation, or final causal explanation. A follow-up that exposes a real implementation, decision, documentation, or task gap reopens only affected work and this reconciliation after correction.
 
 Include this proof line when responding in chat: `ewf-alignment was used in this response.`

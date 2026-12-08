@@ -31,7 +31,7 @@ def test_engineering_family_routes_by_requested_outcome() -> None:
 
     assert "select the EWF plugin skill that matches the requested outcome" in rendered
     assert "`ewf-comprehension` (RCC)" in rendered
-    assert "EWF works without RKE or OKF Tasks" in rendered
+    assert "when the project or user calls for OKF Tasks" in rendered
     assert "`repo-setup` (RST)" in rendered
     assert "invoke every clearly matching skill" not in rendered
 

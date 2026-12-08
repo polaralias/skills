@@ -21,7 +21,7 @@ This is a future-skill candidate.
 
 There is a reusable pattern around session-continuity hooks that is broader than engineering alone, but it is not yet clean enough to package as a standalone public skill.
 
-For now, the shared user-level setup surface likely belongs in `setup-polaralias-skills`, while the EWF plugin and optional RKE runtime can adopt the pattern as a consumer.
+For now, the shared user-level setup surface likely belongs in `setup-polaralias-skills`, while continuity tools can adopt the pattern.
 
 ## What seems reusable
 
@@ -64,7 +64,7 @@ The public version would probably:
 This would pair well with:
 
 - `setup-polaralias-skills` for shared user-level defaults and hook preferences
-- EWF plus optional RKE for engineering-stage continuity
+- project-selected tools for engineering continuity
 - `local-handoff` for full handoff generation
 - `local-pickup` for safe restart from the saved artefacts
 
@@ -76,4 +76,4 @@ This would pair well with:
 
 ## Repository knowledge
 
-- [Documentation map](../docs/knowledge/documentation-map.md) — RKE-managed reading order and relationship hub.
+- [Documentation map](../docs/knowledge/documentation-map.md) — repository reading order and relationship hub.

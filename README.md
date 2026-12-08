@@ -48,7 +48,7 @@ Build a tracked skill ZIP with `python scripts/package_skill.py --skill <reposit
 
 Use `local-docs/` at the repo root for machine-local notes, handoffs, continuity artefacts, or other working documents that should stay beside the work without being committed.
 
-The repository `.gitignore` should include `local-docs/`. Skills that deal with continuity should strongly prefer that surface for local handoffs while retaining an explicit shared, commit-capable variant when the user needs durable Git collaboration. RKE uses `.rke/handoffs/` for that shared variant; shared handoffs remain coordination evidence rather than canonical knowledge.
+The repository `.gitignore` should include `local-docs/`. Skills that deal with continuity should strongly prefer that surface for local handoffs while retaining an explicit shared, commit-capable variant when the user needs durable Git collaboration. Shared handoffs preserve coordination evidence.
 
 ## Portable Skill Invocation Contract
 
@@ -111,7 +111,7 @@ Current skills: `docx-assistant` (DXA), `knowledge-transfer-documentation-writer
 <!-- polaralias-skill-routing:family:engineering:start -->
 ### Engineering
 
-For material repository engineering, select the EWF plugin skill that matches the requested outcome. Use `ewf-comprehension` for explanations of code, behaviour or diffs. Simple document wording and trivial inspection stay outside EWF. Follow the consuming repository's instructions and declared tools. EWF works without RKE or OKF Tasks. Select the separate `rke` adapter or `repo-task-lifecycle` capability when the project or user calls for them. Use `repo-setup` for repository bootstrap. The plugin README and `INDEX.md` list the outcome-based routes.
+For material repository engineering, select the EWF plugin skill that matches the requested outcome. Use `ewf-comprehension` for explanations of code, behaviour or diffs. Simple document wording and trivial inspection stay outside EWF. Follow the consuming repository's instructions and declared tools. Select `repo-task-lifecycle` when the project or user calls for OKF Tasks. Use `repo-setup` for repository bootstrap. The plugin README and `INDEX.md` list the outcome-based routes.
 
 Current skills: `ewf-alignment` (RSA), `ewf-architecture` (EAR), `ewf-change-review` (ECR), `ewf-clarification` (QTK), `ewf-comprehension` (RCC), `ewf-coordination` (WTC), `ewf-delivery` (EDL), `ewf-design` (DDD), `ewf-design-drift` (EDF), `ewf-design-review` (EDV), `ewf-diagnosis` (EDG), `ewf-dissection` (RDS), `ewf-handoff` (LHO), `ewf-help` (EWH), `ewf-knowledge` (RKN), `ewf-pickup` (LPK), `ewf-publication` (RPF), `ewf-testing` (ETS), `ewf-workflow-improvement` (EWI), `repo-setup` (RST), `repo-task-lifecycle` (RTL), `rke` (RKE).
 <!-- polaralias-skill-routing:family:engineering:end -->
@@ -141,9 +141,9 @@ Location: [skills/engineering](./skills/engineering)
 
 - <img src="./skills/engineering/repo-setup/assets/icon.svg" alt="repo-setup icon" width="22"> [repo-setup](./skills/engineering/repo-setup) (RST): bootstrap a repository with licensing, governance docs, CODEOWNERS, a named repository ruleset, draft-release scaffolding, and a WIP GitHub description.
 - <img src="./plugins/ewf/assets/icon.svg" alt="EWF icon" width="22"> [Engineering Workflow plugin](./plugins/ewf) (EWF) groups independently callable `ewf-*` engineering methods.
-- <img src="./skills/engineering/rke/assets/icon.svg" alt="rke icon" width="22"> [rke](./skills/engineering/rke) (RKE): use the installed RKE runtime for bounded evidence, validation, freshness and optional continuity support for the selected engineering method.
+- <img src="./skills/engineering/rke/assets/icon.svg" alt="rke icon" width="22"> [rke](./skills/engineering/rke) (RKE): use the installed RKE runtime for bounded evidence, validation, freshness and optional continuity support.
 
-Absorbed engineering packages are preserved outside active discovery in the [legacy archive](./archive/README.md). Their names are retained only in source-side historical audit material; installed EWF uses current method names. The active [Repo Task Lifecycle](./skills/engineering/repo-task-lifecycle/SKILL.md) package is restored as the current OKF execution-record capability under EWF, preserving RKE/QTK/DDD routing. It is not a second engineering orchestrator; the archive remains historical.
+Absorbed engineering packages are preserved outside active discovery in the [legacy archive](./archive/README.md). Their names are retained only in source-side historical audit material; installed EWF uses current method names. The active [Repo Task Lifecycle](./skills/engineering/repo-task-lifecycle/SKILL.md) package is restored as the current OKF execution-record capability under EWF, supporting clarification and design. It is not a second engineering orchestrator; the archive remains historical.
 
 ### Automation
 
@@ -221,6 +221,13 @@ Location: [skills/meta](./skills/meta)
 
 Open this repository in Codex and install **Engineering Workflow** from the **Polaralias Skills** marketplace. The [plugin guide](./plugins/ewf/README.md) lists the routes and project integration options.
 
+If the marketplace is missing in Codex, run these commands from the repository root:
+
+```sh
+codex plugin marketplace add .
+codex plugin add ewf@polaralias-skills
+```
+
 ### Install with the Skills CLI
 
 Use the Skills CLI through `npx` to discover and install skills from this repository without installing the CLI itself:
@@ -238,7 +245,7 @@ npx skills add polaralias/skills --skill rke
 
 Add `--global` to install for the current user instead of the current project. See the [Skills CLI documentation](https://www.skills.sh/docs/cli) for agent selection and non-interactive options.
 
-The EWF plugin supplies engineering methods. The separate `rke` skill is a mirror of the optional adapter in [polaralias/rke](https://github.com/polaralias/rke), pinned by its `RKE_SOURCE.json`. Install its standalone runtime separately when the repository uses it. EWF can work with the project’s existing repository tools and documentation conventions.
+The standalone `rke` skill is a mirror of the adapter in [polaralias/rke](https://github.com/polaralias/rke), pinned by its `RKE_SOURCE.json`. Install its standalone runtime separately when the repository uses it.
 
 ## Versioning
 
@@ -258,4 +265,4 @@ For repository workflow, packaging rules, and agent-focussed maintenance context
 
 ## Repository knowledge
 
-- [Documentation map](docs/knowledge/documentation-map.md) — RKE-managed reading order and relationship hub.
+- [Documentation map](docs/knowledge/documentation-map.md) — repository reading order and relationship hub.

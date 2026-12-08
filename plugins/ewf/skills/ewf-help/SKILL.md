@@ -1,6 +1,6 @@
 ---
 name: ewf-help
-description: Use when the user invokes EWF Help, asks what the Engineering Workflow plugin can do, or wants to know which EWF skill to use next. Provide a brief skill guide with examples and a chat-based recommendation that can be revised when the user shares more context. Shorthand EWH.
+description: Use when the user invokes EWF Help, asks what the Engineering Workflow plugin can do, or wants to know which EWF skill to use next. Recommend one next skill from the conversation or give a catalogue with examples when requested. Shorthand EWH.
 license: Proprietary. license.txt has complete terms
 metadata:
   author: James Whelan
@@ -10,19 +10,19 @@ metadata:
 
 # EWF Help
 
-Explain the Engineering Workflow plugin in one sentence and help the user choose their next skill. This is a chat-only routing and recommendation skill.
+Match the answer to the request. For “which skill next?”, give the recommendation and its reason in one or two sentences. For a tour or skill list, introduce EWF in one sentence and show the catalogue. If the user requests both, lead with the recommendation. This is a chat-only routing and recommendation skill.
 
 ## Use the catalogue
 
 Use the available EWF skill names and frontmatter descriptions. The [plugin catalogue](../../README.md#choose-a-skill) provides the packaged skill list and links to each skill. If catalogue metadata is already visible in the host, use it directly. When a route is unclear, check the relevant frontmatter. Full skill instructions are unnecessary for a recommendation.
 
-Use the descriptions to explain what each current EWF skill does. Avoid stale aliases or routes that the current catalogue does not offer. Give one concise purpose and one short example request per skill. Write examples from the current descriptions so each example illustrates the trigger and expected outcome. Choose a compact format that lets the user scan the whole list. Include Help itself.
+For a catalogue request, use the descriptions to explain what each current EWF skill does. Avoid stale aliases or routes that the current catalogue does not offer. Give one concise purpose and one short example request per skill. Write examples from the current descriptions so each example illustrates the trigger and expected outcome. Choose a compact format that lets the user scan the whole list. Include Help itself.
 
 ## Recommend one next skill
 
 Use the current conversation first. Identify the user's goal, the work or decisions already completed, and the next outcome they still need. Recommend one skill, with one sentence connecting its description to the evidence in the thread. Do not assume a stage from a keyword, the existence of an artefact, or a fixed workflow sequence. If the thread has little evidence, state the assumption behind a provisional recommendation or identify the one fact needed to choose.
 
-Finish by inviting the user to share or point to any other material that could change the recommendation. A help invocation is enough to recommend a route. It does not invoke that route, inspect unrelated files, or start repository work. If the user only asks for the skill list, keep the contextual recommendation brief and skip it when there is no relevant conversation context.
+Invite more context when a missing fact would change the choice. A help invocation is enough to recommend a route. It does not invoke that route, inspect unrelated files, or start repository work. For a list-only request, finish with the catalogue.
 
 ## Reassess when the user adds context
 

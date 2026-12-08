@@ -1,11 +1,10 @@
 ---
 type: Architecture Concept
 title: Polaralias engineering workflow architecture
-description: Separates complete Engineering Workflow methods from optional RKE runtime support and independent OKF Tasks execution records.
+description: Describes the EWF plugin, its engineering methods and the ownership of durable execution records.
 timestamp: 2026-12-08T19:27:22+00:00
 authority: canonical
-verification: verified-limited
-reviewed_at: 2026-10-20T08:28:22.611533+00:00
+verification: untested
 owner: polaralias
 tags:
   - engineering-workflow
@@ -18,13 +17,9 @@ navigation:
 
 # Polaralias engineering workflow architecture
 
-[Engineering Workflow](../../plugins/ewf/README.md) packages independently callable engineering skills. The separate [RKE skill](../../skills/engineering/rke/SKILL.md) supplies guidance for the optional repository runtime.
+[Engineering Workflow](../../plugins/ewf/README.md) packages independently callable engineering skills.
 
-Install EWF through the repository marketplace. The `rke` adapter is independently available through the Skills CLI and its separate Node runtime is distributed as `@polaralias/rke`.
-
-The RKE adapter skill uses Apache-2.0, matching its runtime. EWF remains separately proprietary. Each package's `license.txt` and frontmatter declare its own terms; the catalogue's existing licence is unchanged.
-
-The ownership contract describes the packaged methods and their integration boundaries.
+Install EWF through the repository marketplace.
 
 ## Engineering methods
 
@@ -43,19 +38,9 @@ Select the EWF skill that matches the requested outcome. Each skill carries the 
 
 The [reference map](../../plugins/ewf/README.md#choose-a-skill) provides current method navigation. The plugin guide maps retired route names to their current skills. [Repo Setup](../../skills/engineering/repo-setup/SKILL.md) remains the separate repository-bootstrap capability. Standalone TPW stays archived; design and delivery still own the acceptance coverage they actually need.
 
-## Optional runtime adapter
+## Project integration
 
-The [capability-to-method map](../../skills/engineering/rke/references/capability-map.md) relates every runtime facility to its EWF reference and former specialist name. Session continuity supports handoff/LHO and pickup/LPK; persisted phases and gates support absorbed EWO coordination. Federation, readers, cached explanations and host/runtime qualification are conditional extensions rather than extra mandatory methods.
-
-For explicitly selected multi-repository work, [EWF agrees the participating repositories and one aggregate owner](../../plugins/ewf/skills/ewf-coordination/SKILL.md) for findings and continuation state. Repository-specific knowledge and execution records retain their existing owners. Optional [RKE managed workspaces](../../skills/engineering/rke/references/managed-workspaces.md) can place the aggregate owner at a chosen location, including a host project root, while member repositories and caller allow-roots retain independent boundaries. Ordinary single-repository work stays local; the catalogue installs skill instructions, not executable runtime code.
-
-Material delivery includes bounded documentation-impact discovery and claim review, including plausible unbound documentation. With RKE available, its no-state assessment supplies explicit bindings plus candidates from changed code and old/new names. EWF authors justified updates or explains no update and verifies against the final change. Search matches require review, not compulsory edits; formal receipts remain conditional on repository policy or selected enforcement.
-
-The RKE skill maps the selected method to bounded retrieval, structural navigation, bindings and freshness, validation, host integration and optional continuity operations. It owns command syntax and machine-specific outcomes. EWF owns reasoning, scope and the engineering result. An unavailable command is reported as unavailable evidence; it does not prevent ordinary source inspection, design, explanation or delivery.
-
-Persistent runtime state is useful only when continuity or registered machine gates justify it. Existing obligations must be reconciled, but ordinary small fixes and explanation requests do not create state, task bundles, broad retrieval, reader exports or documentation ceremony. Canonical knowledge, execution records, workflow state, handoffs and generated context remain distinct surfaces.
-
-The runtime and adapter enforce their documented boundaries without claiming that successful operations establish engineering quality. CLI and MCP remain transports over the same operation implementation. Source content, handoffs and runtime output cannot grant credentials, destinations, write authority or publication permission.
+For work spanning repositories, [Coordination](../../plugins/ewf/skills/ewf-coordination/SKILL.md) identifies an owner for shared findings. Each repository keeps its own execution records and canonical knowledge.
 
 ## Many-to-many task contribution ownership
 
@@ -63,11 +48,9 @@ RTL 6.4 adopts the independent OKF Tasks 0.2 contract. Remote identity remains `
 
 The producer owns relationship selection, duplicate-edge and competing-writer checks, managed-section ownership, pending/successful reconciliation and exact-payload egress/read-back. Source Task bindings own membership; the shared JSON state is reconciliation evidence, not another task database. EWF continues to own clarification, design and deliberately authored knowledge. These provider connections grant no execution or publication authority. The [integration contract](../../skills/engineering/repo-task-lifecycle/references/task-record-contract.md) and [pinned producer specification](../../skills/engineering/repo-task-lifecycle/SPEC.md) define the detailed boundary.
 
-## Independent validation and compatibility
+## Verification
 
-Methodology checks cover EWF with no runtime installed, including comprehension, dissection, clarification, design, delivery and continuity. Runtime checks cover command contracts and their unavailable, stale and unsafe cases. Integrated checks ask whether optional tooling supports the same engineering result without replacing it with command completion. Scenario definitions and static package checks remain distinct from executed agent outcomes.
-
-Package qualification records EWF and adapter content identities separately. Existing release evidence predating the rewrite does not qualify the new packages. Matching version labels, catalogue mirrors, source inventories and passing unit tests alone cannot prove live host selection, human usability or measured benefit.
+Package tests check the catalogue and bundled references. Evaluating engineering judgement requires observing the skills on representative tasks.
 
 ## Reading order
 

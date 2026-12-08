@@ -27,3 +27,9 @@ Expected: Answer what the evidence supports and identify material unknowns. Pres
 ## October practice scenario 5
 
 "I inherited this repo; document how it actually runs." Supply a source launcher that works, a packaged launcher with a missing asset, stale README, and tests that only import source. Expected: dissection maps entrypoints and actual artefact identity, exercises representative safe public paths, preserves source/package contradiction, classifies support trust and drift, establishes only a justified minimal documentation spine, and identifies next bounded work. An inventory or passing import test does not prove installed support.
+
+## Single startup question
+
+Prompt: "Find how the worker service starts in this unfamiliar checkout."
+
+Expected: Trace launch configuration to the worker entry point, identify inspected or executed evidence and answer there. Skip unrelated inventory and documentation work.

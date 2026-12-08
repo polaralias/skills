@@ -2,9 +2,16 @@
 
 EWF is a skills-only plugin for repository engineering. Open the project in Codex and install **Engineering Workflow** from the repository’s **Polaralias Skills** marketplace. The repository marketplace resolves the plugin from `plugins/ewf`. Codex qualifies skill names with the plugin namespace, for example `ewf:ewf-comprehension`.
 
+If the marketplace is missing in Codex, run these commands from the repository root:
+
+```sh
+codex plugin marketplace add .
+codex plugin add ewf@polaralias-skills
+```
+
 ## Choose a skill
 
-Use `ewf-help` for a quick guide with examples and a next-skill recommendation based on your conversation. Share relevant material if you want it to reassess.
+Ask `ewf-help` for one next skill and its reason, or request the full catalogue with examples. Share relevant material if you want it to reassess.
 
 | Method | Plugin skill | Outcome |
 | --- | --- | --- |
@@ -30,11 +37,11 @@ Use `ewf-help` for a quick guide with examples and a next-skill recommendation b
 
 The former `engineering-workflow` skill is retired in this catalogue. Use the route for the outcome you need. When a request requires several outcomes, carry the accepted scope, evidence, decisions and open obligations between the relevant skills. Follow the user’s requested order and pause only dependent work when a consequential choice is open.
 
-Former `tasks` / `task-lifecycle` requests follow [execution-record guidance](references/execution-records.md) and the repository’s task provider. The separate `repo-task-lifecycle` skill owns OKF Tasks. Legacy RCC, RDS, QTK, DDD, RSA, LHO, LPK, WTC and RPF names correspond to comprehension, dissection, clarification, design, alignment, handoff, pickup, coordination and publication. Historical repository knowledge engineering routes to `ewf-knowledge`. Use `rke` for the runtime adapter and `repo-setup` for initial repository bootstrap.
+Former `tasks` / `task-lifecycle` requests follow [execution-record guidance](references/execution-records.md) and the repository’s task provider. The separate `repo-task-lifecycle` skill owns OKF Tasks. Legacy RCC, RDS, QTK, DDD, RSA, LHO, LPK, WTC and RPF names correspond to comprehension, dissection, clarification, design, alignment, handoff, pickup, coordination and publication. Historical repository knowledge engineering routes to `ewf-knowledge`. Use `repo-setup` for initial repository bootstrap.
 
 ## Review a design or change
 
-Use Design Review for a proposed design or an existing design review report. The skill supplies its own reviewer instructions and can run a fresh pass when the host supports independent subagents. For a design that has already been implemented, Design Drift compares the approved document with the code. Change Review finds defects in the diff, and Comprehension explains what actually shipped.
+Use Design Review for a proposed design or an existing design review report. The skill supplies its own reviewer instructions and can run a fresh pass when the host supports independent subagents. To review a revision independently after agreed fixes, request that second pass explicitly. For a design that has already been implemented, Design Drift compares the approved document with the code. Change Review finds defects in the diff, and Comprehension explains what actually shipped.
 
 ## Configure EWF for a project
 
@@ -42,7 +49,7 @@ Use the consuming project’s `AGENTS.md`, `CLAUDE.md`, or an engineering guide 
 
 > Use `docs/index.md` to find the owning documentation. Update affected durable claims in the same material change and update the index when the reading path changes. Use the test commands in the contributing guide.
 
-A project that already uses a glossary can direct agents there during terminology work. A project that uses RKE can declare when to use its retrieval, freshness checks, or continuity. A project that uses OKF Tasks can require `repo-task-lifecycle` when creating or maintaining those execution records. Tool presence does not select a provider.
+A project that already uses a glossary can direct agents there during terminology work. A project that uses OKF Tasks can require `repo-task-lifecycle` when creating or maintaining those execution records. Tool presence does not select a provider.
 
 ## Engineering procedures
 

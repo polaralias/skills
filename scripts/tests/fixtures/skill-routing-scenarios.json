@@ -540,7 +540,7 @@
     ]
   },
   {
-    "id": "rke-positive",
+    "id": "knowledge-positive",
     "kind": "positive",
     "prompt": "The repository docs are stale, duplicated, and hard to search; make them trustworthy.",
     "expected_skills": [
@@ -548,7 +548,7 @@
     ]
   },
   {
-    "id": "rke-boundary",
+    "id": "knowledge-boundary",
     "kind": "boundary",
     "prompt": "The investigation already established how session revocation works. Update the owning repository docs and their index.",
     "expected_skills": [
@@ -830,18 +830,9 @@
     ]
   },
   {
-    "id": "ewf-rke-integrated",
-    "kind": "positive",
-    "prompt": "Dissect this inherited repository using EWF, with the installed RKE runtime to support bounded discovery.",
-    "expected_skills": [
-      "ewf-dissection",
-      "rke"
-    ]
-  },
-  {
     "id": "ewf-no-runtime-comprehension",
     "kind": "boundary",
-    "prompt": "Explain the code path and failure handling from these source files. No RKE runtime is installed.",
+    "prompt": "Explain the code path and failure handling from these source files.",
     "expected_skills": [
       "ewf-comprehension"
     ]
@@ -889,17 +880,9 @@
   {
     "id": "ewf-runtime-installed-unnecessary",
     "kind": "boundary",
-    "prompt": "Fix this named function and test; review the known README. RKE is installed but no runtime support is needed.",
+    "prompt": "Fix this named function and test; review the known README.",
     "expected_skills": [
       "ewf-delivery"
-    ]
-  },
-  {
-    "id": "ewf-legacy-rke-knowledge",
-    "kind": "boundary",
-    "prompt": "Use Repository Knowledge Engineering, the legacy RKE method, to reconcile these repository architecture docs.",
-    "expected_skills": [
-      "ewf-knowledge"
     ]
   },
   {

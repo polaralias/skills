@@ -63,6 +63,12 @@ def test_plugin_links_resolve_inside_the_shipped_package():
     assert not (ROOT / "skills/engineering/engineering-workflow").exists()
 
 
+def test_ewf_distribution_has_no_rke_dependency_or_references():
+    for path in PLUGIN.rglob("*"):
+        if path.is_file():
+            assert not re.search(rb"\brke\b", path.read_bytes(), re.IGNORECASE), path
+
+
 def test_provider_details_stay_in_plugin_setup_guidance():
     operational_docs = [*SKILLS, *(PLUGIN / "references").glob("*.md")]
     provider_details = re.compile(
