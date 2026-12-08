@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Architecture"
+  short_description: "Compare alternatives against the same constraints and recommend a design"
+  default_prompt: "Use $ewf-architecture to compare alternatives against the same constraints and recommend a design."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

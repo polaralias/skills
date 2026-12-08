@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Workflow Improvement"
+  short_description: "Review agent sessions and fix recurring process failures"
+  default_prompt: "Use $ewf-workflow-improvement to identify why an engineering step keeps getting missed and improve its owning instruction, tool, or check."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

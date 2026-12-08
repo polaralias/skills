@@ -1,0 +1,20 @@
+{
+  "name": "polaralias-skills",
+  "interface": {
+    "displayName": "Polaralias Skills"
+  },
+  "plugins": [
+    {
+      "name": "ewf",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ewf"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

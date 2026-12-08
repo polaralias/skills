@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Comprehension"
+  short_description: "Reconstruct the causal path and distinguish inspected code from executed evidence"
+  default_prompt: "Use $ewf-comprehension to reconstruct the causal path and distinguish inspected code from executed evidence."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

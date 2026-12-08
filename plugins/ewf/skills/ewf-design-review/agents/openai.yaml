@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Design Review"
+  short_description: "Review a brief or design and resolve material findings"
+  default_prompt: "Use $ewf-design-review to review the supplied brief or design and return one verified findings list."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

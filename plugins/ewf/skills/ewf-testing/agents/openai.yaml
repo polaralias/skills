@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Testing"
+  short_description: "Choose checks that can distinguish the intended behaviour from a regression"
+  default_prompt: "Use $ewf-testing to choose checks that can distinguish the intended behaviour from a regression."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

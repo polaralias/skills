@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import subprocess
-import sys
 from pathlib import Path, PurePosixPath
 
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
@@ -43,6 +43,8 @@ def skill_root(path: str) -> str | None:
         if len(parts) == 3 and parts[2].endswith(".zip"):
             return "/".join((*parts[:2], parts[2][:-4]))
         return "/".join(parts[:3])
+    if len(parts) >= 4 and parts[0] == "plugins" and parts[2] == "skills":
+        return "/".join(parts[:4])
     return None
 
 
@@ -74,21 +76,52 @@ def read_tagged_skill_version(tag: str, skill_dir: str) -> str | None:
     return match.group(1)
 
 
-def diff_entries(previous_tag: str) -> list[tuple[str, list[str]]]:
-    output = run_git("diff", "--name-status", f"{previous_tag}..HEAD", "--")
+def diff_entries(previous_tag: str, *, include_worktree: bool = False) -> list[tuple[str, list[str]]]:
+    comparison = previous_tag if include_worktree else f"{previous_tag}..HEAD"
+    output = run_git("diff", "--name-status", comparison, "--")
     entries: list[tuple[str, list[str]]] = []
     for line in output.splitlines():
         if not line.strip():
             continue
         parts = line.split("\t")
         entries.append((parts[0], parts[1:]))
+    if include_worktree:
+        for path in run_git("ls-files", "--others", "--exclude-standard", "-z").split("\0"):
+            if path:
+                entries.append(("A", [path]))
     return entries
 
 
-def validate_repo_version(current_tag: str | None) -> dict[str, object]:
+def validate_changed_plugins(base: str, entries: list[tuple[str, list[str]]]) -> None:
+    """Check the installable package version for every changed plugin tree."""
+    roots = set()
+    for _, paths in entries:
+        for path in paths:
+            parts = PurePosixPath(path).parts
+            if len(parts) >= 3 and parts[0] == "plugins":
+                roots.add(Path(*parts[:2]))
+
+    for root in sorted(roots):
+        if not root.exists():
+            continue  # Removed packages have no version to publish.
+        manifest = root / "plugin.json"
+        current = json.loads(manifest.read_text(encoding="utf-8"))["version"]
+        version = parse_semver(current)
+        codex = root / ".codex-plugin" / "plugin.json"
+        if json.loads(codex.read_text(encoding="utf-8"))["version"] != current:
+            raise ValueError(f"{root}: plugin manifest versions must match")
+
+        if not run_git("ls-tree", base, "--", manifest.as_posix()):
+            continue  # First release of this plugin.
+        previous = json.loads(run_git("show", f"{base}:{manifest.as_posix()}"))["version"]
+        if version <= parse_semver(previous):
+            raise ValueError(f"{root}: plugin version {current} must advance beyond {previous}")
+
+
+def validate_repo_version(current_tag: str | None, *, base_ref: str | None = None) -> dict[str, object]:
     version_text = Path("VERSION").read_text(encoding="utf-8").strip()
     current_version = parse_semver(version_text)
-    previous_tag = latest_previous_tag(current_tag or "")
+    previous_tag = base_ref or latest_previous_tag(current_tag or "")
 
     if not previous_tag:
         return {
@@ -99,12 +132,17 @@ def validate_repo_version(current_tag: str | None) -> dict[str, object]:
             "notes": ["No previous tag found; initial repo release."],
         }
 
-    previous_version = parse_semver(previous_tag.removeprefix("v"))
+    previous_version = parse_semver(
+        run_git("show", f"{base_ref}:VERSION") if base_ref else previous_tag.removeprefix("v")
+    )
+    if current_version <= previous_version:
+        raise ValueError(f"VERSION {version_text} must advance beyond {previous_tag}")
     repo_bump = classify_bump(previous_version, current_version)
     if repo_bump == "none":
         raise ValueError(f"VERSION {version_text} must advance beyond {previous_tag}")
 
-    entries = diff_entries(previous_tag)
+    entries = diff_entries(previous_tag, include_worktree=base_ref is not None)
+    validate_changed_plugins(previous_tag, entries)
     changed_skill_dirs: set[str] = set()
     rename_or_surface_change = False
     notes: list[str] = []
@@ -193,9 +231,15 @@ def validate_repo_version(current_tag: str | None) -> dict[str, object]:
 
 
 def main() -> int:
-    current_tag = sys.argv[1] if len(sys.argv) > 1 else None
-    result = validate_repo_version(current_tag)
-    Path("version-metadata.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("tag", nargs="?")
+    parser.add_argument("--base-ref", help="Validate the worktree against the current PR base")
+    args = parser.parse_args()
+    if args.tag and args.base_ref:
+        parser.error("select a release tag or --base-ref")
+    result = validate_repo_version(args.tag, base_ref=args.base_ref)
+    if not args.base_ref:
+        Path("version-metadata.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     return 0
 

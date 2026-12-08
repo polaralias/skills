@@ -63,4 +63,4 @@ The most likely useful public version is a combined builder that creates:
 
 ## Repository knowledge
 
-- [Documentation map](../docs/knowledge/documentation-map.md) — RKE-managed reading order and relationship hub.
+- [Documentation map](../docs/knowledge/documentation-map.md) — repository reading order and relationship hub.

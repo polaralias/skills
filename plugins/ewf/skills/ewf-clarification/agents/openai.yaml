@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Clarification"
+  short_description: "Use evidence and concrete scenarios to settle consequential choices"
+  default_prompt: "Use $ewf-clarification to use evidence and concrete scenarios to settle consequential choices."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

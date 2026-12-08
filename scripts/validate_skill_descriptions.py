@@ -9,6 +9,11 @@ from pathlib import Path
 
 import yaml
 
+if __package__:
+    from .build_skill_index import active_skill_paths
+else:
+    from build_skill_index import active_skill_paths
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = ROOT / "skills"
@@ -33,7 +38,7 @@ class SkillDescription:
 
 def load_skill_descriptions(skills_root: Path = SKILLS_ROOT) -> list[SkillDescription]:
     descriptions: list[SkillDescription] = []
-    for path in sorted(skills_root.glob("*/*/SKILL.md")):
+    for path in active_skill_paths(skills_root):
         text = path.read_text(encoding="utf-8")
         if not text.startswith("---\n"):
             raise ValueError(f"{path}: missing YAML frontmatter")

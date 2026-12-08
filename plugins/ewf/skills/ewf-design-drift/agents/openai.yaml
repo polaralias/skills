@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Design Drift"
+  short_description: "Compare approved designs with the implemented behaviour"
+  default_prompt: "Use $ewf-design-drift to compare the selected approved design with the implementation and report evidence-backed departures."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

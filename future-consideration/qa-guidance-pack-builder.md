@@ -65,4 +65,4 @@ That keeps the public skill portable while still making local tailoring easy.
 
 ## Repository knowledge
 
-- [Documentation map](../docs/knowledge/documentation-map.md) — RKE-managed reading order and relationship hub.
+- [Documentation map](../docs/knowledge/documentation-map.md) — repository reading order and relationship hub.
