@@ -6,6 +6,25 @@ For each skill, the line count tells you how many lines to read from `SKILL.md` 
 
 ## Skills
 
+- `plugins/ewf/skills/ewf-alignment/SKILL.md` (RSA): read first `9` lines
+- `plugins/ewf/skills/ewf-architecture/SKILL.md` (EAR): read first `9` lines
+- `plugins/ewf/skills/ewf-change-review/SKILL.md` (ECR): read first `9` lines
+- `plugins/ewf/skills/ewf-clarification/SKILL.md` (QTK): read first `9` lines
+- `plugins/ewf/skills/ewf-comprehension/SKILL.md` (RCC): read first `9` lines
+- `plugins/ewf/skills/ewf-coordination/SKILL.md` (WTC): read first `9` lines
+- `plugins/ewf/skills/ewf-delivery/SKILL.md` (EDL): read first `9` lines
+- `plugins/ewf/skills/ewf-design/SKILL.md` (DDD): read first `9` lines
+- `plugins/ewf/skills/ewf-design-drift/SKILL.md` (EDF): read first `9` lines
+- `plugins/ewf/skills/ewf-design-review/SKILL.md` (EDV): read first `9` lines
+- `plugins/ewf/skills/ewf-diagnosis/SKILL.md` (EDG): read first `9` lines
+- `plugins/ewf/skills/ewf-dissection/SKILL.md` (RDS): read first `9` lines
+- `plugins/ewf/skills/ewf-handoff/SKILL.md` (LHO): read first `9` lines
+- `plugins/ewf/skills/ewf-help/SKILL.md` (EWH): read first `9` lines
+- `plugins/ewf/skills/ewf-knowledge/SKILL.md` (RKN): read first `9` lines
+- `plugins/ewf/skills/ewf-pickup/SKILL.md` (LPK): read first `9` lines
+- `plugins/ewf/skills/ewf-publication/SKILL.md` (RPF): read first `9` lines
+- `plugins/ewf/skills/ewf-testing/SKILL.md` (ETS): read first `9` lines
+- `plugins/ewf/skills/ewf-workflow-improvement/SKILL.md` (EWI): read first `9` lines
 - `skills/automation/pandoc-converter/SKILL.md` (PDC): read first `9` lines
 - `skills/automation/tasklist-gantt-creator/SKILL.md` (TGC): read first `9` lines
 - `skills/content/agenda-generator/SKILL.md` (AGN): read first `9` lines
@@ -30,7 +49,6 @@ For each skill, the line count tells you how many lines to read from `SKILL.md` 
 - `skills/documentation/docx-assistant/SKILL.md` (DXA): read first `9` lines
 - `skills/documentation/knowledge-transfer-documentation-writer/SKILL.md` (KTD): read first `9` lines
 - `skills/documentation/process-document-writer/SKILL.md` (PDW): read first `9` lines
-- `skills/engineering/engineering-workflow/SKILL.md` (EWF): read first `9` lines
 - `skills/engineering/repo-setup/SKILL.md` (RST): read first `9` lines
 - `skills/engineering/repo-task-lifecycle/SKILL.md` (RTL): read first `9` lines
 - `skills/engineering/rke/SKILL.md` (RKE): read first `9` lines

@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Handoff"
+  short_description: "Save unfinished work for another session"
+  default_prompt: "Use $ewf-handoff to save the evidence, open work, and next action a fresh session will need."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

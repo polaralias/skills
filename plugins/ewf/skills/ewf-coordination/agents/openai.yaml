@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Coordination"
+  short_description: "Coordinate branches, worktrees, and integration"
+  default_prompt: "Use $ewf-coordination to assign ownership, plan branch or worktree dependencies, and verify integration."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Help"
+  short_description: "Explore EWF skills and choose what to use next"
+  default_prompt: "Use $ewf-help to list the current EWF skills with brief examples and recommend the next skill from this conversation."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

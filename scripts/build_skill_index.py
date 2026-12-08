@@ -18,7 +18,25 @@ SKILL_ACRONYMS = {
     "ai-initiative-deep-dive-and-scoping": "ADS",
     "clickup-project-plan-builder": "CPP",
     "doc-driven-development": "DDD",
-    "engineering-workflow": "EWF",
+    "ewf-comprehension": "RCC",
+    "ewf-dissection": "RDS",
+    "ewf-clarification": "QTK",
+    "ewf-design": "DDD",
+    "ewf-design-review": "EDV",
+    "ewf-design-drift": "EDF",
+    "ewf-architecture": "EAR",
+    "ewf-delivery": "EDL",
+    "ewf-diagnosis": "EDG",
+    "ewf-testing": "ETS",
+    "ewf-change-review": "ECR",
+    "ewf-knowledge": "RKN",
+    "ewf-alignment": "RSA",
+    "ewf-handoff": "LHO",
+    "ewf-help": "EWH",
+    "ewf-pickup": "LPK",
+    "ewf-coordination": "WTC",
+    "ewf-publication": "RPF",
+    "ewf-workflow-improvement": "EWI",
     "engineering-workflow-orchestrator": "EWO",
     "docx-assistant": "DXA",
     "elevenlabs-ai-voice-gen": "EAV",
@@ -83,11 +101,18 @@ def skill_name(skill_md: Path) -> str:
     return match.group(1).strip()
 
 
+def active_skill_paths(skills_root: Path = SKILLS_ROOT) -> list[Path]:
+    paths = list(skills_root.glob("*/*/SKILL.md"))
+    if skills_root == SKILLS_ROOT:
+        paths.extend(ROOT.glob("plugins/*/skills/*/SKILL.md"))
+    return sorted(paths)
+
+
 def skill_entries() -> list[tuple[str, str, str, int]]:
     entries: list[tuple[str, str, str, int]] = []
-    for path in sorted(SKILLS_ROOT.rglob("SKILL.md")):
+    for path in active_skill_paths():
         rel = path.relative_to(ROOT).as_posix()
-        family = path.relative_to(SKILLS_ROOT).parts[0]
+        family = "engineering" if rel.startswith("plugins/") else path.relative_to(SKILLS_ROOT).parts[0]
         name = skill_name(path)
         acronym = SKILL_ACRONYMS.get(name)
         if not acronym:
@@ -122,25 +147,16 @@ def build_routing_families(entries: list[tuple[str, str, str, int]]) -> str:
         families.setdefault(family, []).append((name, path, acronym))
 
     lines: list[str] = []
-    for family, family_entries in families.items():
+    for family, family_entries in sorted(families.items()):
         if family == "engineering":
             routing_text = (
-                "For material repository engineering work and read-only explanations of repository "
-                "code, implementation behaviour, or diffs, invoke `engineering-workflow` as the normal "
-                "skill entry point before taking task actions. Select its relevant method reference; "
-                "code explanations use comprehension without creating workflow state. "
-                "Simple document wording questions remain outside EWF. EWF owns engineering "
-                "methodology and works without RKE. Use the separate `rke` skill when installed runtime "
-                "retrieval, validation, knowledge freshness or optional continuity support is relevant. "
-                "The adapter supports the selected method and does not create another lifecycle. "
-                "OKF Tasks remains the independent execution-record primitive. "
-                "The active `repo-task-lifecycle` package supplies its current task execution "
-                "capability when selected. Current EWF methods are addressed by outcome. "
-                "Historical package crosswalks remain source-side audit material outside EWF, "
-                "without adding aliases or orchestration peers to the installed methodology. Repository bootstrap "
-                "remains a separate pre-workflow capability. In the source "
-                "repository, `README.md` and `INDEX.md` provide the canonical family and "
-                "frontmatter paths."
+                "For material repository engineering, select the EWF plugin skill that matches "
+                "the requested outcome. Use `ewf-comprehension` for explanations of code, behaviour "
+                "or diffs. Simple document wording and trivial inspection stay outside EWF. "
+                "Follow the consuming repository's instructions and declared tools. EWF works without "
+                "RKE or OKF Tasks. Select the separate `rke` adapter or `repo-task-lifecycle` "
+                "capability when the project or user calls for them. Use `repo-setup` for repository bootstrap. "
+                "The plugin README and `INDEX.md` list the outcome-based routes."
             )
         else:
             routing_text = (
@@ -157,11 +173,7 @@ def build_routing_families(entries: list[tuple[str, str, str, int]]) -> str:
                 routing_text,
                 "",
                 (
-                    "Primary skill: `engineering-workflow` (EWF). Separate pre-workflow "
-                    "package: `repo-setup` (RST). Task execution capability: "
-                    "`repo-task-lifecycle` (RTL), used under EWF. Optional runtime adapter: `rke` (RKE)."
-                    if family == "engineering"
-                    else "Current skills: "
+                    "Current skills: "
                     + ", ".join(
                         f"`{name}` ({acronym})"
                         for name, _path, acronym in family_entries

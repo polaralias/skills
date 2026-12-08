@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Dissection"
+  short_description: "Map an unfamiliar repo and verify how it runs"
+  default_prompt: "Use $ewf-dissection to find the real entry points and trace how an unfamiliar repository runs."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

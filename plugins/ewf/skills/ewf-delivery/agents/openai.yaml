@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Delivery"
+  short_description: "Deliver the change with proportionate verification and documentation-impact review"
+  default_prompt: "Use $ewf-delivery to deliver the change with proportionate verification and documentation-impact review."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

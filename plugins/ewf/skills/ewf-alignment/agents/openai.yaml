@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Alignment"
+  short_description: "Check what is still open before closing a change"
+  default_prompt: "Use $ewf-alignment to check the final change, docs, and tasks for outstanding work."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

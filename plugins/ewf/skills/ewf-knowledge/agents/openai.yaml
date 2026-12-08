@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Knowledge"
+  short_description: "Update canonical docs, decisions, and reading order"
+  default_prompt: "Use $ewf-knowledge to correct the owning repository docs from evidence and update their reading path as needed."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

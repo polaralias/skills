@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Change Review"
+  short_description: "Trace findings to changed behaviour, callers, and evidence"
+  default_prompt: "Use $ewf-change-review to trace findings to changed behaviour, callers, and evidence."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

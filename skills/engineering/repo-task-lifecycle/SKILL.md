@@ -1,18 +1,18 @@
 ---
 name: repo-task-lifecycle
-description: Use when the user asks to create or maintain durable repository-local OKF tasks, workstreams, lifecycle state, time entries, estimates, task indexes, task visualisation, or scoped tracker bindings. Supports the task execution capability of Engineering Workflow, which remains the normal entry point for material engineering; requirements, architecture, and canonical knowledge stay with EWF. Shorthand RTL.
+description: Use when the user asks to create or maintain durable repository-local OKF tasks, workstreams, lifecycle state, time entries, estimates, task indexes, task visualisation, or scoped tracker bindings. Maintains OKF execution evidence. Use the EWF plugin for requirements, architecture and canonical knowledge. Shorthand RTL.
 license: Proprietary integration guidance; Apache-2.0 producer resources and MIT Mermaid runtime. license.txt and NOTICE.md define scopes
 metadata:
   author: James Whelan
-  version: 6.4.0
-  updated: '2026-10-19'
+  version: 6.4.1
+  updated: '2026-11-27'
 ---
 
 # Repository task lifecycle
 
 This skill produces chat output. Include this proof line in the response: `repo-task-lifecycle was used in this response.`
 
-Use this package as the execution-record capability under `engineering-workflow`, not as a second engineering orchestrator. The current user and higher-priority host instructions govern scope, authority, presentation and permissions. Preserve established repository conventions unless migration is requested.
+Use this package when OKF execution-record work is in scope. EWF routes can invoke it when the project or user selects OKF Tasks. The current user and higher-priority host instructions govern scope, authority, presentation and permissions. Preserve established repository conventions unless migration is requested.
 
 Before creating, changing, validating or publishing task records, read the complete [OKF workflow](references/okf-workflow.md), [record profile](references/okf-tasks-profile.md), and [integration contract](references/task-record-contract.md). Read [CLI setup](references/cli-setup.md) when compatibility or availability is unknown. The packaged [specification](SPEC.md) defines the normative contract; the reviewed producer identity and resource hashes are recorded in [OKF_UPSTREAM.json](OKF_UPSTREAM.json). A shared version number alone does not establish compatibility.
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ewf",
+  "version": "1.0.0",
+  "description": "Engineering methods for understanding, designing, delivering, reviewing and maintaining repository changes.",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "license": "Proprietary",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Engineering Workflow",
+        "shortDescription": "Engineering methods for repository work",
+        "longDescription": "Engineering methods for understanding, designing, delivering, reviewing and maintaining repository changes.",
+        "developerName": "Polaralias",
+        "category": "Productivity",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}

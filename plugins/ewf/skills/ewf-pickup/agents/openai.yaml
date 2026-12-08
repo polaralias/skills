@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Pickup"
+  short_description: "Resume work from a verified handoff"
+  default_prompt: "Use $ewf-pickup to verify the handoff against current evidence and resume from the next supported action."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true

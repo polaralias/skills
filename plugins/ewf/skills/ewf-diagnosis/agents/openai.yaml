@@ -1,0 +1,9 @@
+interface:
+  display_name: "EWF Diagnosis"
+  short_description: "Isolate the cause through reproductions and discriminating observations"
+  default_prompt: "Use $ewf-diagnosis to isolate the cause through reproductions and discriminating observations."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+
+policy:
+  allow_implicit_invocation: true
