@@ -37,6 +37,6 @@ jobs:
       - name: Run skill tests
         run: |
           python -m pytest \
-            skills/engineering/repo-setup/tests \
-            skills/meta/skill-finaliser/tests \
+            plugins/engineering/skills/repo-setup/tests \
+            plugins/meta/skills/skill-finaliser/tests \
             scripts/tests

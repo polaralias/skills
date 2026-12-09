@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "media",
+  "version": "1.0.0",
+  "description": "Voiceover and video production skills",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Media",
+        "shortDescription": "Voiceover and video production skills",
+        "developerName": "Polaralias",
+        "category": "Productivity"
+      }
+    }
+  }
+}

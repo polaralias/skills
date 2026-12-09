@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "engineering",
+  "version": "1.0.0",
+  "description": "Repository setup, task tracking and repository tooling",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Engineering",
+        "shortDescription": "Repository setup, task tracking and repository tooling",
+        "developerName": "Polaralias",
+        "category": "Productivity"
+      }
+    }
+  }
+}

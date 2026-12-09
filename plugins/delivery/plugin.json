@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "delivery",
+  "version": "1.0.0",
+  "description": "Project planning, delivery and reporting skills",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Delivery",
+        "shortDescription": "Project planning, delivery and reporting skills",
+        "developerName": "Polaralias",
+        "category": "Productivity"
+      }
+    }
+  }
+}

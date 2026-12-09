@@ -10,13 +10,12 @@ from pathlib import Path
 import yaml
 
 if __package__:
-    from .build_skill_index import active_skill_paths
+    from .build_skill_index import SKILLS_ROOT, active_skill_paths
 else:
-    from build_skill_index import active_skill_paths
+    from build_skill_index import SKILLS_ROOT, active_skill_paths
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS_ROOT = ROOT / "skills"
 SCENARIO_PATH = ROOT / "scripts" / "tests" / "fixtures" / "skill-routing-scenarios.json"
 SHORTHAND_RE = re.compile(r"Shorthand ([A-Z]{3})\.$")
 FORBIDDEN_ROUTING_JARGON = (

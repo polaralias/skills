@@ -32,7 +32,7 @@ The repository packages skills as portable folders with:
 - optional `references/` documents
 - optional `assets/` such as icons or templates
 
-The `skills/` tree contains standalone skills, and `plugins/ewf/skills/` contains the EWF plugin skills. The flat `archive/` tree preserves retired packages outside active discovery, while `future-consideration/` holds ideas and drafts that are not yet packaged for active use.
+Active skills live in `plugins/<category>/skills/<skill>/`. Engineering Workflow keeps its own package at `plugins/ewf`. The flat `archive/` tree preserves retired packages outside active discovery, while `future-consideration/` holds ideas and drafts that are not yet packaged for active use.
 
 This repository applies its durable repository-link policy when creating or meaningfully updating a Task, Workstream, or typed OKF knowledge document. EWF uses the consuming repository’s own conventions. Governed concepts must form one resolved local graph through meaningful task-to-task, document-to-document, or task-to-document relationships; incoming links count and terminal Tasks remain useful implementation-state evidence. Reserved indexes/logs, Tracker Profiles, runbooks, generated/vendor output, handoffs, sessions, and temporary/scratch material are excluded.
 
@@ -113,7 +113,7 @@ Current skills: `docx-assistant` (DXA), `knowledge-transfer-documentation-writer
 
 For material repository engineering, select the EWF plugin skill that matches the requested outcome. Use `ewf-comprehension` for explanations of code, behaviour or diffs. Simple document wording and trivial inspection stay outside EWF. Follow the consuming repository's instructions and declared tools. Select `repo-task-lifecycle` when the project or user calls for OKF Tasks. Use `repo-setup` for repository bootstrap. The plugin README and `INDEX.md` list the outcome-based routes.
 
-Current skills: `ewf-alignment` (RSA), `ewf-architecture` (EAR), `ewf-change-review` (ECR), `ewf-clarification` (QTK), `ewf-comprehension` (RCC), `ewf-coordination` (WTC), `ewf-delivery` (EDL), `ewf-design` (DDD), `ewf-design-drift` (EDF), `ewf-design-review` (EDV), `ewf-diagnosis` (EDG), `ewf-dissection` (RDS), `ewf-handoff` (LHO), `ewf-help` (EWH), `ewf-knowledge` (RKN), `ewf-pickup` (LPK), `ewf-publication` (RPF), `ewf-testing` (ETS), `ewf-workflow-improvement` (EWI), `repo-setup` (RST), `repo-task-lifecycle` (RTL), `rke` (RKE).
+Current skills: `repo-setup` (RST), `repo-task-lifecycle` (RTL), `rke` (RKE), `ewf-alignment` (RSA), `ewf-architecture` (EAR), `ewf-change-review` (ECR), `ewf-clarification` (QTK), `ewf-comprehension` (RCC), `ewf-coordination` (WTC), `ewf-delivery` (EDL), `ewf-design` (DDD), `ewf-design-drift` (EDF), `ewf-design-review` (EDV), `ewf-diagnosis` (EDG), `ewf-dissection` (RDS), `ewf-handoff` (LHO), `ewf-help` (EWH), `ewf-knowledge` (RKN), `ewf-pickup` (LPK), `ewf-publication` (RPF), `ewf-testing` (ETS), `ewf-workflow-improvement` (EWI).
 <!-- polaralias-skill-routing:family:engineering:end -->
 
 <!-- polaralias-skill-routing:family:media:start -->
@@ -137,79 +137,79 @@ Current skills: `llm-instruction-fixer` (LIF), `llm-instruction-reviewer` (LIR),
 
 ### Engineering
 
-Location: [skills/engineering](./skills/engineering)
+Location: [skills/engineering](./plugins/engineering)
 
-- <img src="./skills/engineering/repo-setup/assets/icon.svg" alt="repo-setup icon" width="22"> [repo-setup](./skills/engineering/repo-setup) (RST): bootstrap a repository with licensing, governance docs, CODEOWNERS, a named repository ruleset, draft-release scaffolding, and a WIP GitHub description.
+- <img src="./plugins/engineering/skills/repo-setup/assets/icon.svg" alt="repo-setup icon" width="22"> [repo-setup](./plugins/engineering/skills/repo-setup) (RST): bootstrap a repository with licensing, governance docs, CODEOWNERS, a named repository ruleset, draft-release scaffolding, and a WIP GitHub description.
 - <img src="./plugins/ewf/assets/icon.svg" alt="EWF icon" width="22"> [Engineering Workflow plugin](./plugins/ewf) (EWF) groups independently callable `ewf-*` engineering methods.
-- <img src="./skills/engineering/rke/assets/icon.svg" alt="rke icon" width="22"> [rke](./skills/engineering/rke) (RKE): use the installed RKE runtime for bounded evidence, validation, freshness and optional continuity support.
+- <img src="./plugins/engineering/skills/rke/assets/icon.svg" alt="rke icon" width="22"> [rke](./plugins/engineering/skills/rke) (RKE): use the installed RKE runtime for bounded evidence, validation, freshness and optional continuity support.
 
-Absorbed engineering packages are preserved outside active discovery in the [legacy archive](./archive/README.md). Their names are retained only in source-side historical audit material; installed EWF uses current method names. The active [Repo Task Lifecycle](./skills/engineering/repo-task-lifecycle/SKILL.md) package is restored as the current OKF execution-record capability under EWF, supporting clarification and design. It is not a second engineering orchestrator; the archive remains historical.
+Absorbed engineering packages are preserved outside active discovery in the [legacy archive](./archive/README.md). Their names are retained only in source-side historical audit material; installed EWF uses current method names. The active [Repo Task Lifecycle](./plugins/engineering/skills/repo-task-lifecycle/SKILL.md) package is restored as the current OKF execution-record capability under EWF, supporting clarification and design. It is not a second engineering orchestrator; the archive remains historical.
 
 ### Automation
 
-Location: [skills/automation](./skills/automation)
+Location: [skills/automation](./plugins/automation)
 
-- <img src="./skills/automation/pandoc-converter/assets/icon.svg" alt="pandoc-converter icon" width="22"> [pandoc-converter](./skills/automation/pandoc-converter) (PDC): run Pandoc conversions with predictable defaults, ordinary custom flags, and explicit opt-in for executable filters.
-- <img src="./skills/automation/tasklist-gantt-creator/assets/icon.svg" alt="tasklist-gantt-creator icon" width="22"> [tasklist-gantt-creator](./skills/automation/tasklist-gantt-creator) (TGC): generate stakeholder-ready Excel Gantt charts from task lists or planning exports.
+- <img src="./plugins/automation/skills/pandoc-converter/assets/icon.svg" alt="pandoc-converter icon" width="22"> [pandoc-converter](./plugins/automation/skills/pandoc-converter) (PDC): run Pandoc conversions with predictable defaults, ordinary custom flags, and explicit opt-in for executable filters.
+- <img src="./plugins/automation/skills/tasklist-gantt-creator/assets/icon.svg" alt="tasklist-gantt-creator icon" width="22"> [tasklist-gantt-creator](./plugins/automation/skills/tasklist-gantt-creator) (TGC): generate stakeholder-ready Excel Gantt charts from task lists or planning exports.
 
 ### Content
 
-Location: [skills/content](./skills/content)
+Location: [skills/content](./plugins/content)
 
-- <img src="./skills/content/agenda-generator/assets/icon.svg" alt="agenda-generator icon" width="22"> [agenda-generator](./skills/content/agenda-generator) (AGN): draft lean or formal meeting agendas from simple prompts or richer context.
-- <img src="./skills/content/linkedin-short-post-drafter/assets/icon.svg" alt="linkedin-short-post-drafter icon" width="22"> [linkedin-short-post-drafter](./skills/content/linkedin-short-post-drafter) (LSP): write short LinkedIn-style posts for updates, launches, events, and capability highlights.
-- <img src="./skills/content/long-form-post-drafter/assets/icon.svg" alt="long-form-post-drafter icon" width="22"> [long-form-post-drafter](./skills/content/long-form-post-drafter) (LFP): build evidence-grounded long-form posts, launch articles, and blog-style content.
-- <img src="./skills/content/meeting-pack-processor/assets/icon.svg" alt="meeting-pack-processor icon" width="22"> [meeting-pack-processor](./skills/content/meeting-pack-processor) (MPP): turn notes or transcripts into internal packs, follow-up emails, and justified routing outputs.
-- <img src="./skills/content/release-note-writer/assets/icon.svg" alt="release-note-writer icon" width="22"> [release-note-writer](./skills/content/release-note-writer) (RNW): turn shipped change detail into concise, customer-facing release notes.
-- <img src="./skills/content/scheduling-assistant/assets/icon.svg" alt="scheduling-assistant icon" width="22"> [scheduling-assistant](./skills/content/scheduling-assistant) (SCH): turn meeting requests into calendar-aware slot proposals and ready-to-send emails.
+- <img src="./plugins/content/skills/agenda-generator/assets/icon.svg" alt="agenda-generator icon" width="22"> [agenda-generator](./plugins/content/skills/agenda-generator) (AGN): draft lean or formal meeting agendas from simple prompts or richer context.
+- <img src="./plugins/content/skills/linkedin-short-post-drafter/assets/icon.svg" alt="linkedin-short-post-drafter icon" width="22"> [linkedin-short-post-drafter](./plugins/content/skills/linkedin-short-post-drafter) (LSP): write short LinkedIn-style posts for updates, launches, events, and capability highlights.
+- <img src="./plugins/content/skills/long-form-post-drafter/assets/icon.svg" alt="long-form-post-drafter icon" width="22"> [long-form-post-drafter](./plugins/content/skills/long-form-post-drafter) (LFP): build evidence-grounded long-form posts, launch articles, and blog-style content.
+- <img src="./plugins/content/skills/meeting-pack-processor/assets/icon.svg" alt="meeting-pack-processor icon" width="22"> [meeting-pack-processor](./plugins/content/skills/meeting-pack-processor) (MPP): turn notes or transcripts into internal packs, follow-up emails, and justified routing outputs.
+- <img src="./plugins/content/skills/release-note-writer/assets/icon.svg" alt="release-note-writer icon" width="22"> [release-note-writer](./plugins/content/skills/release-note-writer) (RNW): turn shipped change detail into concise, customer-facing release notes.
+- <img src="./plugins/content/skills/scheduling-assistant/assets/icon.svg" alt="scheduling-assistant icon" width="22"> [scheduling-assistant](./plugins/content/skills/scheduling-assistant) (SCH): turn meeting requests into calendar-aware slot proposals and ready-to-send emails.
 
 ### Delivery
 
-Location: [skills/delivery](./skills/delivery)
+Location: [skills/delivery](./plugins/delivery)
 
-- <img src="./skills/delivery/ai-initiative-builder/assets/icon.svg" alt="ai-initiative-builder icon" width="22"> [ai-initiative-builder](./skills/delivery/ai-initiative-builder) (AIB): guide early AI initiative discovery, shaping, and prioritisation.
-- <img src="./skills/delivery/ai-initiative-deep-dive-and-scoping/assets/icon.svg" alt="ai-initiative-deep-dive-and-scoping icon" width="22"> [ai-initiative-deep-dive-and-scoping](./skills/delivery/ai-initiative-deep-dive-and-scoping) (ADS): pressure-test and scope AI initiatives that are ready for deeper validation.
-- <img src="./skills/delivery/clickup-project-plan-builder/assets/icon.svg" alt="clickup-project-plan-builder icon" width="22"> [clickup-project-plan-builder](./skills/delivery/clickup-project-plan-builder) (CPP): turn project briefs into practical ClickUp structures, hierarchy, tags, and views.
-- <img src="./skills/delivery/feedback-rice-prioritiser/assets/icon.svg" alt="feedback-rice-prioritiser icon" width="22"> [feedback-rice-prioritiser](./skills/delivery/feedback-rice-prioritiser) (FRP): convert messy feedback into clean product problem statements and RICE drafts.
-- <img src="./skills/delivery/implementation-plan-writer/assets/icon.svg" alt="implementation-plan-writer icon" width="22"> [implementation-plan-writer](./skills/delivery/implementation-plan-writer) (IPW): produce customer-facing implementation plans from kickoff material and confirmed assumptions.
-- <img src="./skills/delivery/kickoff-summary-writer/assets/icon.svg" alt="kickoff-summary-writer icon" width="22"> [kickoff-summary-writer](./skills/delivery/kickoff-summary-writer) (KSW): turn kickoff and discovery material into evidence-backed summaries for the right audience.
-- <img src="./skills/delivery/project-context-builder/assets/icon.svg" alt="project-context-builder icon" width="22"> [project-context-builder](./skills/delivery/project-context-builder) (PCB): create or refresh a canonical `PROJECT.md` from scattered project context.
-- <img src="./skills/delivery/project-packager/assets/icon.svg" alt="project-packager icon" width="22"> [project-packager](./skills/delivery/project-packager) (PKG): turn an existing `PROJECT.md` into audience-specific or system-ready project outputs.
-- <img src="./skills/delivery/project-report-writer/assets/icon.svg" alt="project-report-writer icon" width="22"> [project-report-writer](./skills/delivery/project-report-writer) (PRW): build project reports from fresh delivery signals, structured execution data, and durable context.
-- <img src="./skills/delivery/project-support/assets/icon.svg" alt="project-support icon" width="22"> [project-support](./skills/delivery/project-support) (PRS): orient and validate real project work before a more specialised project skill takes over.
-- <img src="./skills/delivery/training-plan-writer/assets/icon.svg" alt="training-plan-writer icon" width="22"> [training-plan-writer](./skills/delivery/training-plan-writer) (TRW): create paired customer-facing and facilitator-grade training plans from agreed scope.
+- <img src="./plugins/delivery/skills/ai-initiative-builder/assets/icon.svg" alt="ai-initiative-builder icon" width="22"> [ai-initiative-builder](./plugins/delivery/skills/ai-initiative-builder) (AIB): guide early AI initiative discovery, shaping, and prioritisation.
+- <img src="./plugins/delivery/skills/ai-initiative-deep-dive-and-scoping/assets/icon.svg" alt="ai-initiative-deep-dive-and-scoping icon" width="22"> [ai-initiative-deep-dive-and-scoping](./plugins/delivery/skills/ai-initiative-deep-dive-and-scoping) (ADS): pressure-test and scope AI initiatives that are ready for deeper validation.
+- <img src="./plugins/delivery/skills/clickup-project-plan-builder/assets/icon.svg" alt="clickup-project-plan-builder icon" width="22"> [clickup-project-plan-builder](./plugins/delivery/skills/clickup-project-plan-builder) (CPP): turn project briefs into practical ClickUp structures, hierarchy, tags, and views.
+- <img src="./plugins/delivery/skills/feedback-rice-prioritiser/assets/icon.svg" alt="feedback-rice-prioritiser icon" width="22"> [feedback-rice-prioritiser](./plugins/delivery/skills/feedback-rice-prioritiser) (FRP): convert messy feedback into clean product problem statements and RICE drafts.
+- <img src="./plugins/delivery/skills/implementation-plan-writer/assets/icon.svg" alt="implementation-plan-writer icon" width="22"> [implementation-plan-writer](./plugins/delivery/skills/implementation-plan-writer) (IPW): produce customer-facing implementation plans from kickoff material and confirmed assumptions.
+- <img src="./plugins/delivery/skills/kickoff-summary-writer/assets/icon.svg" alt="kickoff-summary-writer icon" width="22"> [kickoff-summary-writer](./plugins/delivery/skills/kickoff-summary-writer) (KSW): turn kickoff and discovery material into evidence-backed summaries for the right audience.
+- <img src="./plugins/delivery/skills/project-context-builder/assets/icon.svg" alt="project-context-builder icon" width="22"> [project-context-builder](./plugins/delivery/skills/project-context-builder) (PCB): create or refresh a canonical `PROJECT.md` from scattered project context.
+- <img src="./plugins/delivery/skills/project-packager/assets/icon.svg" alt="project-packager icon" width="22"> [project-packager](./plugins/delivery/skills/project-packager) (PKG): turn an existing `PROJECT.md` into audience-specific or system-ready project outputs.
+- <img src="./plugins/delivery/skills/project-report-writer/assets/icon.svg" alt="project-report-writer icon" width="22"> [project-report-writer](./plugins/delivery/skills/project-report-writer) (PRW): build project reports from fresh delivery signals, structured execution data, and durable context.
+- <img src="./plugins/delivery/skills/project-support/assets/icon.svg" alt="project-support icon" width="22"> [project-support](./plugins/delivery/skills/project-support) (PRS): orient and validate real project work before a more specialised project skill takes over.
+- <img src="./plugins/delivery/skills/training-plan-writer/assets/icon.svg" alt="training-plan-writer icon" width="22"> [training-plan-writer](./plugins/delivery/skills/training-plan-writer) (TRW): create paired customer-facing and facilitator-grade training plans from agreed scope.
 
 ### Design
 
-Location: [skills/design](./skills/design)
+Location: [skills/design](./plugins/design)
 
-- <img src="./skills/design/mermaid-flowchart-designer/assets/icon.svg" alt="mermaid-flowchart-designer icon" width="22"> [mermaid-flowchart-designer](./skills/design/mermaid-flowchart-designer) (MFD): turn rough notes or existing Mermaid code into clearer flowcharts and architecture diagrams.
-- <img src="./skills/design/source-derived-design-system-builder/assets/icon.svg" alt="source-derived-design-system-builder icon" width="22"> [source-derived-design-system-builder](./skills/design/source-derived-design-system-builder) (SDS): turn real visual references into a reusable design skill and persistent `DESIGN.md`.
+- <img src="./plugins/design/skills/mermaid-flowchart-designer/assets/icon.svg" alt="mermaid-flowchart-designer icon" width="22"> [mermaid-flowchart-designer](./plugins/design/skills/mermaid-flowchart-designer) (MFD): turn rough notes or existing Mermaid code into clearer flowcharts and architecture diagrams.
+- <img src="./plugins/design/skills/source-derived-design-system-builder/assets/icon.svg" alt="source-derived-design-system-builder icon" width="22"> [source-derived-design-system-builder](./plugins/design/skills/source-derived-design-system-builder) (SDS): turn real visual references into a reusable design skill and persistent `DESIGN.md`.
 
 ### Documentation
 
-Location: [skills/documentation](./skills/documentation)
+Location: [skills/documentation](./plugins/documentation)
 
-- <img src="./skills/documentation/docx-assistant/assets/icon.svg" alt="docx-assistant icon" width="22"> [docx-assistant](./skills/documentation/docx-assistant) (DXA): create, revise, review, validate, and return `.docx` documents in this environment.
-- <img src="./skills/documentation/knowledge-transfer-documentation-writer/assets/icon.svg" alt="knowledge-transfer-documentation-writer icon" width="22"> [knowledge-transfer-documentation-writer](./skills/documentation/knowledge-transfer-documentation-writer) (KTD): write concise internal knowledge transfer docs from authoritative source material.
-- <img src="./skills/documentation/process-document-writer/assets/icon.svg" alt="process-document-writer icon" width="22"> [process-document-writer](./skills/documentation/process-document-writer) (PDW): create or revise formal process docs, SOPs, runbooks, and operating procedures.
+- <img src="./plugins/documentation/skills/docx-assistant/assets/icon.svg" alt="docx-assistant icon" width="22"> [docx-assistant](./plugins/documentation/skills/docx-assistant) (DXA): create, revise, review, validate, and return `.docx` documents in this environment.
+- <img src="./plugins/documentation/skills/knowledge-transfer-documentation-writer/assets/icon.svg" alt="knowledge-transfer-documentation-writer icon" width="22"> [knowledge-transfer-documentation-writer](./plugins/documentation/skills/knowledge-transfer-documentation-writer) (KTD): write concise internal knowledge transfer docs from authoritative source material.
+- <img src="./plugins/documentation/skills/process-document-writer/assets/icon.svg" alt="process-document-writer icon" width="22"> [process-document-writer](./plugins/documentation/skills/process-document-writer) (PDW): create or revise formal process docs, SOPs, runbooks, and operating procedures.
 
 ### Media
 
-Location: [skills/media](./skills/media)
+Location: [skills/media](./plugins/media)
 
-- <img src="./skills/media/elevenlabs-ai-voice-gen/assets/icon.svg" alt="elevenlabs-ai-voice-gen icon" width="22"> [elevenlabs-ai-voice-gen](./skills/media/elevenlabs-ai-voice-gen) (EAV): write and clean narration scripts for ElevenLabs voice generation.
-- <img src="./skills/media/remotion-explainer-video-production/assets/icon.svg" alt="remotion-explainer-video-production icon" width="22"> [remotion-explainer-video-production](./skills/media/remotion-explainer-video-production) (REV): create Remotion explainer-video plans, timing layouts, overlays, and branded composition guidance.
+- <img src="./plugins/media/skills/elevenlabs-ai-voice-gen/assets/icon.svg" alt="elevenlabs-ai-voice-gen icon" width="22"> [elevenlabs-ai-voice-gen](./plugins/media/skills/elevenlabs-ai-voice-gen) (EAV): write and clean narration scripts for ElevenLabs voice generation.
+- <img src="./plugins/media/skills/remotion-explainer-video-production/assets/icon.svg" alt="remotion-explainer-video-production icon" width="22"> [remotion-explainer-video-production](./plugins/media/skills/remotion-explainer-video-production) (REV): create Remotion explainer-video plans, timing layouts, overlays, and branded composition guidance.
 
 ### Meta
 
-Location: [skills/meta](./skills/meta)
+Location: [skills/meta](./plugins/meta)
 
-- <img src="./skills/meta/skill-eval-suite-writer/assets/icon.svg" alt="skill-eval-suite-writer icon" width="22"> [skill-eval-suite-writer](./skills/meta/skill-eval-suite-writer) (SEW): build evaluation suites, scenario matrices, and grader strategies for skills.
-- <img src="./skills/meta/llm-instruction-fixer/assets/icon.svg" alt="llm-instruction-fixer icon" width="22"> [llm-instruction-fixer](./skills/meta/llm-instruction-fixer) (LIF): repair prompts, skills, and other LLM instruction artefacts from a review or fix brief.
-- <img src="./skills/meta/llm-instruction-reviewer/assets/icon.svg" alt="llm-instruction-reviewer icon" width="22"> [llm-instruction-reviewer](./skills/meta/llm-instruction-reviewer) (LIR): inspect prompts and instruction artefacts for execution risks before publication or repair.
-- <img src="./skills/meta/skill-finaliser/assets/icon.svg" alt="skill-finaliser icon" width="22"> [skill-finaliser](./skills/meta/skill-finaliser) (SKF): turn draft or imported skills into clean, publishable skill packages.
-- <img src="./skills/meta/setup-polaralias-skills/assets/icon.svg" alt="setup-polaralias-skills icon" width="22"> [setup-polaralias-skills](./skills/meta/setup-polaralias-skills) (SPS): create update-safe shared Polaralias defaults and project selected README routing sections into user-level or project-level host instructions without modifying installed skill packages.
+- <img src="./plugins/meta/skills/skill-eval-suite-writer/assets/icon.svg" alt="skill-eval-suite-writer icon" width="22"> [skill-eval-suite-writer](./plugins/meta/skills/skill-eval-suite-writer) (SEW): build evaluation suites, scenario matrices, and grader strategies for skills.
+- <img src="./plugins/meta/skills/llm-instruction-fixer/assets/icon.svg" alt="llm-instruction-fixer icon" width="22"> [llm-instruction-fixer](./plugins/meta/skills/llm-instruction-fixer) (LIF): repair prompts, skills, and other LLM instruction artefacts from a review or fix brief.
+- <img src="./plugins/meta/skills/llm-instruction-reviewer/assets/icon.svg" alt="llm-instruction-reviewer icon" width="22"> [llm-instruction-reviewer](./plugins/meta/skills/llm-instruction-reviewer) (LIR): inspect prompts and instruction artefacts for execution risks before publication or repair.
+- <img src="./plugins/meta/skills/skill-finaliser/assets/icon.svg" alt="skill-finaliser icon" width="22"> [skill-finaliser](./plugins/meta/skills/skill-finaliser) (SKF): turn draft or imported skills into clean, publishable skill packages.
+- <img src="./plugins/meta/skills/setup-polaralias-skills/assets/icon.svg" alt="setup-polaralias-skills icon" width="22"> [setup-polaralias-skills](./plugins/meta/skills/setup-polaralias-skills) (SPS): create update-safe shared Polaralias defaults and project selected README routing sections into user-level or project-level host instructions without modifying installed skill packages.
 
 ## Using The Repository
 
@@ -217,31 +217,29 @@ Location: [skills/meta](./skills/meta)
 - use [INDEX.md](INDEX.md) if you need the canonical packaged-skill path list
 - keep future or not-yet-packaged ideas under [future-consideration](./future-consideration)
 
-### Install the Engineering Workflow plugin
+### Install a full plugin from the marketplace
 
-Open this repository in Codex and install **Engineering Workflow** from the **Polaralias Skills** marketplace. The [plugin guide](./plugins/ewf/README.md) lists the routes and project integration options.
+The [repository marketplace](.agents/plugins/marketplace.json) lists each category plugin and Engineering Workflow. Select **Polaralias Skills** in the Codex plugin directory and install the package you want.
 
 If the marketplace is missing in Codex, run these commands from the repository root:
 
 ```sh
 codex plugin marketplace add .
-codex plugin add ewf@polaralias-skills
+codex plugin add documentation@polaralias-skills
 ```
 
-### Install with the Skills CLI
+### Select individual skills
 
-Use the Skills CLI through `npx` to discover and install skills from this repository without installing the CLI itself:
+In Codex, install the owning plugin and use its skill controls to enable or disable individual skills. This keeps shared plugin references available to skills such as EWF Design.
+
+For a standalone category skill, run the Skills CLI from the repository root and point it at the owning plugin:
 
 ```bash
-npx skills add polaralias/skills
+npx skills add ./plugins/documentation --list
+npx skills add ./plugins/documentation --skill docx-assistant
 ```
 
-The interactive flow lets you choose the skills and supported agents. You can also list the available skills or install one directly:
-
-```bash
-npx skills add polaralias/skills --list
-npx skills add polaralias/skills --skill rke
-```
+Use the full EWF plugin for its shared references. The [skill index](INDEX.md) gives the owning plugin for each skill.
 
 Add `--global` to install for the current user instead of the current project. See the [Skills CLI documentation](https://www.skills.sh/docs/cli) for agent selection and non-interactive options.
 

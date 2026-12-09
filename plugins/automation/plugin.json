@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "automation",
+  "version": "1.0.0",
+  "description": "Document conversion and spreadsheet automation",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Automation",
+        "shortDescription": "Document conversion and spreadsheet automation",
+        "developerName": "Polaralias",
+        "category": "Productivity"
+      }
+    }
+  }
+}

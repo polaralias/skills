@@ -1,0 +1,15 @@
+{
+  "name": "documentation",
+  "version": "1.0.0",
+  "description": "Word documents, knowledge transfer and operating procedures",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Documentation",
+    "shortDescription": "Word documents, knowledge transfer and operating procedures",
+    "developerName": "Polaralias",
+    "category": "Productivity"
+  }
+}

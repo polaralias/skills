@@ -15,7 +15,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "skills" / "engineering" / "repo-task-lifecycle"
+TARGET = ROOT / "plugins" / "engineering" / "skills" / "repo-task-lifecycle"
 SOURCE_SKILL = Path("skills/okf-task-lifecycle")
 
 
@@ -106,7 +106,7 @@ def workflow_reference(data: bytes) -> bytes:
 def synchronize(source: Path, check: bool, source_commit: str | None = None) -> list[str]:
     source = source.resolve(strict=True)
     target = TARGET.resolve()
-    if not target.is_relative_to((ROOT / "skills" / "engineering").resolve()) or source == target:
+    if not target.is_relative_to((ROOT / "plugins" / "engineering" / "skills").resolve()) or source == target:
         raise ValueError("Invalid producer or destination")
     selected = resources(source)
     if source_commit is not None:

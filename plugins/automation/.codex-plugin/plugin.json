@@ -1,0 +1,15 @@
+{
+  "name": "automation",
+  "version": "1.0.0",
+  "description": "Document conversion and spreadsheet automation",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Automation",
+    "shortDescription": "Document conversion and spreadsheet automation",
+    "developerName": "Polaralias",
+    "category": "Productivity"
+  }
+}
