@@ -1,0 +1,15 @@
+{
+  "name": "content",
+  "version": "1.0.0",
+  "description": "Meeting, scheduling and communications skills",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Content",
+    "shortDescription": "Meeting, scheduling and communications skills",
+    "developerName": "Polaralias",
+    "category": "Productivity"
+  }
+}

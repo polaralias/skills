@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "content",
+  "version": "1.0.0",
+  "description": "Meeting, scheduling and communications skills",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Content",
+        "shortDescription": "Meeting, scheduling and communications skills",
+        "developerName": "Polaralias",
+        "category": "Productivity"
+      }
+    }
+  }
+}

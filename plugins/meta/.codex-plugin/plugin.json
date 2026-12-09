@@ -1,0 +1,15 @@
+{
+  "name": "meta",
+  "version": "1.0.0",
+  "description": "Skill authoring, evaluation and configuration",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Meta",
+    "shortDescription": "Skill authoring, evaluation and configuration",
+    "developerName": "Polaralias",
+    "category": "Productivity"
+  }
+}

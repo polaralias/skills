@@ -7,8 +7,8 @@ from scripts import build_skill_index
 
 def test_routing_families_follow_current_family_and_path() -> None:
     entries = [
-        ("delivery", "skills/delivery/example/SKILL.md", "EXA", 9),
-        ("media", "skills/media/moved-skill/SKILL.md", "MOV", 9),
+        ("delivery", "plugins/delivery/skills/example/SKILL.md", "EXA", 9),
+        ("media", "plugins/media/skills/moved-skill/SKILL.md", "MOV", 9),
     ]
 
     rendered = build_skill_index.build_routing_families(entries)
@@ -24,7 +24,7 @@ def test_routing_families_follow_current_family_and_path() -> None:
 def test_engineering_family_routes_by_requested_outcome() -> None:
     entries = [
         ("engineering", "plugins/ewf/skills/ewf-comprehension/SKILL.md", "RCC", 9),
-        ("engineering", "skills/engineering/repo-setup/SKILL.md", "RST", 9),
+        ("engineering", "plugins/engineering/skills/repo-setup/SKILL.md", "RST", 9),
     ]
 
     rendered = build_skill_index.build_routing_families(entries)

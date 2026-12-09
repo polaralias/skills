@@ -1,0 +1,15 @@
+{
+  "name": "delivery",
+  "version": "1.0.0",
+  "description": "Project planning, delivery and reporting skills",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Delivery",
+    "shortDescription": "Project planning, delivery and reporting skills",
+    "developerName": "Polaralias",
+    "category": "Productivity"
+  }
+}

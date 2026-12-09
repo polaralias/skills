@@ -7,7 +7,7 @@ import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS_ROOT = ROOT / "skills"
+SKILLS_ROOT = ROOT / "plugins"
 INDEX_PATH = ROOT / "INDEX.md"
 README_PATH = ROOT / "README.md"
 ROUTING_FAMILIES_START = "<!-- polaralias-skill-routing:families:start -->"
@@ -102,17 +102,15 @@ def skill_name(skill_md: Path) -> str:
 
 
 def active_skill_paths(skills_root: Path = SKILLS_ROOT) -> list[Path]:
-    paths = list(skills_root.glob("*/*/SKILL.md"))
-    if skills_root == SKILLS_ROOT:
-        paths.extend(ROOT.glob("plugins/*/skills/*/SKILL.md"))
-    return sorted(paths)
+    return sorted(skills_root.glob("*/skills/*/SKILL.md"))
 
 
 def skill_entries() -> list[tuple[str, str, str, int]]:
     entries: list[tuple[str, str, str, int]] = []
     for path in active_skill_paths():
         rel = path.relative_to(ROOT).as_posix()
-        family = "engineering" if rel.startswith("plugins/") else path.relative_to(SKILLS_ROOT).parts[0]
+        plugin = path.relative_to(SKILLS_ROOT).parts[0]
+        family = "engineering" if plugin == "ewf" else plugin
         name = skill_name(path)
         acronym = SKILL_ACRONYMS.get(name)
         if not acronym:

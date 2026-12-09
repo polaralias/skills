@@ -12,13 +12,31 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 PLUGIN = ROOT / "plugins" / "ewf"
 VALIDATE_SKILL = runpy.run_path(
-    str(ROOT / "skills/meta/skill-finaliser/scripts/validate_skill_package.py")
+    str(ROOT / "plugins/meta/skills/skill-finaliser/scripts/validate_skill_package.py")
 )["validate_skill_directory"]
 SKILLS = sorted((PLUGIN / "skills").glob("ewf-*/SKILL.md"))
 
 
 def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_marketplace_covers_every_active_plugin_and_category_skill():
+    entries = read_json(ROOT / ".agents/plugins/marketplace.json")["plugins"]
+    packages = {path.parent.name: path.parent for path in ROOT.glob("plugins/*/plugin.json")}
+    assert sorted(entry["name"] for entry in entries) == sorted(packages)
+    assert not list((ROOT / "skills").glob("*/*/SKILL.md"))
+
+    for entry in entries:
+        name = entry["name"]
+        package = packages[name]
+        assert entry["source"] == {"source": "local", "path": f"./plugins/{name}"}
+        portable = read_json(package / "plugin.json")
+        codex = read_json(package / ".codex-plugin/plugin.json")
+        assert portable["name"] == codex["name"] == name
+        assert portable["version"] == codex["version"]
+        assert (package / codex["skills"]).resolve() == package / "skills"
+        assert list((package / "skills").glob("*/SKILL.md"))
 
 
 def test_manifests_and_marketplace_resolve_to_the_same_plugin():
@@ -60,7 +78,7 @@ def test_plugin_links_resolve_inside_the_shipped_package():
 
     assert set((PLUGIN / "references").glob("*.md")) <= linked
     assert set(SKILLS) <= linked
-    assert not (ROOT / "skills/engineering/engineering-workflow").exists()
+    assert not (ROOT / "plugins/engineering/skills/engineering-workflow").exists()
 
 
 def test_ewf_distribution_has_no_rke_dependency_or_references():

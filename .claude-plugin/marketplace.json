@@ -1,0 +1,72 @@
+{
+  "name": "polaralias-skills",
+  "description": "Engineering, delivery, design and other reusable skills from Polaralias.",
+  "owner": {
+    "name": "Polaralias"
+  },
+  "plugins": [
+    {
+      "name": "automation",
+      "source": "./plugins/automation",
+      "description": "Document conversion and spreadsheet automation",
+      "version": "1.0.0",
+      "category": "Productivity"
+    },
+    {
+      "name": "content",
+      "source": "./plugins/content",
+      "description": "Meeting, scheduling and communications skills",
+      "version": "1.0.0",
+      "category": "Productivity"
+    },
+    {
+      "name": "delivery",
+      "source": "./plugins/delivery",
+      "description": "Project planning, delivery and reporting skills",
+      "version": "1.0.0",
+      "category": "Productivity"
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "Flowcharts and reusable design systems",
+      "version": "1.0.0",
+      "category": "Productivity"
+    },
+    {
+      "name": "documentation",
+      "source": "./plugins/documentation",
+      "description": "Word documents, knowledge transfer and operating procedures",
+      "version": "1.0.0",
+      "category": "Productivity"
+    },
+    {
+      "name": "engineering",
+      "source": "./plugins/engineering",
+      "description": "Repository setup, task tracking and repository tooling",
+      "version": "1.0.0",
+      "category": "Productivity"
+    },
+    {
+      "name": "ewf",
+      "source": "./plugins/ewf",
+      "description": "Engineering methods for understanding, designing, delivering, reviewing and maintaining repository changes.",
+      "version": "1.0.0",
+      "category": "Productivity"
+    },
+    {
+      "name": "media",
+      "source": "./plugins/media",
+      "description": "Voiceover and video production skills",
+      "version": "1.0.0",
+      "category": "Productivity"
+    },
+    {
+      "name": "meta",
+      "source": "./plugins/meta",
+      "description": "Skill authoring, evaluation and configuration",
+      "version": "1.0.0",
+      "category": "Productivity"
+    }
+  ]
+}

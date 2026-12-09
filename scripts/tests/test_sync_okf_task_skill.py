@@ -28,7 +28,7 @@ class UpstreamSynchronizationTests(unittest.TestCase):
             subprocess.run(["git", "-C", str(source), "add", "."], check=True)
             subprocess.run(["git", "-C", str(source), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-m", "fixture"], check=True, capture_output=True)
             commit = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
-            target = root / "skills/engineering/repo-task-lifecycle"
+            target = root / "plugins/engineering/skills/repo-task-lifecycle"
             def selected(producer):
                 return {"runtime.py": ("runtime.py", origin.read_bytes())}
             with patch.object(sync, "ROOT", root), patch.object(sync, "TARGET", target), patch.object(sync, "resources", selected):
@@ -50,7 +50,7 @@ class UpstreamSynchronizationTests(unittest.TestCase):
             (source / "VERSION").write_text("0.1.0\n")
             origin = source / "runtime.py"
             origin.write_bytes(b"current runtime\n")
-            target = root / "skills/engineering/repo-task-lifecycle"
+            target = root / "plugins/engineering/skills/repo-task-lifecycle"
             def selected(producer):
                 return {"scripts/okf_tasks.py": ("runtime.py", (producer / "runtime.py").read_bytes())}
             with patch.object(sync, "ROOT", root), patch.object(sync, "TARGET", target), patch.object(sync, "resources", selected):
@@ -75,7 +75,7 @@ class UpstreamSynchronizationTests(unittest.TestCase):
             source.mkdir()
             (source / "VERSION").write_text("0.1.0\n")
             (source / "runtime.py").write_bytes(b"runtime\n")
-            target = root / "skills/engineering/repo-task-lifecycle"
+            target = root / "plugins/engineering/skills/repo-task-lifecycle"
             with patch.object(sync, "ROOT", root), patch.object(sync, "TARGET", target), patch.object(sync, "resources", return_value={"runtime.py": ("runtime.py", b"runtime\n")}):
                 self.assertEqual([], sync.synchronize(source, False))
                 guidance = target / "SKILL.md"

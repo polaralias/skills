@@ -10,6 +10,15 @@ permissions:
   contents: read
 
 jobs:
+  marketplace-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python scripts/validate_marketplaces.py
+
   repository-validation:
     runs-on: ubuntu-latest
     steps:
@@ -37,6 +46,6 @@ jobs:
       - name: Run skill tests
         run: |
           python -m pytest \
-            skills/engineering/repo-setup/tests \
-            skills/meta/skill-finaliser/tests \
+            plugins/engineering/skills/repo-setup/tests \
+            plugins/meta/skills/skill-finaliser/tests \
             scripts/tests

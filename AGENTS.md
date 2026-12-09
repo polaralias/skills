@@ -8,6 +8,7 @@ Read [INDEX.md](INDEX.md) for the canonical `SKILL.md` path index and frontmatte
 
 ## Working Rules
 
+- Keep active skills in `plugins/<category>/skills/<skill>/`. Register each full plugin in both `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json`. Keep their names, paths and categories aligned. When a plugin changes version, update its Claude listing version too. Run `python scripts/validate_marketplaces.py` to check both catalogues against the plugin directories.
 - Treat each `SKILL.md` as the source of truth for that skill.
 - If you only need trigger metadata, read just the frontmatter first using the line counts in [INDEX.md](INDEX.md).
 - Read beyond the frontmatter only when you are actually using or updating that skill.

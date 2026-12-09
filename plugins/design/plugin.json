@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "design",
+  "version": "1.0.0",
+  "description": "Flowcharts and reusable design systems",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Design",
+        "shortDescription": "Flowcharts and reusable design systems",
+        "developerName": "Polaralias",
+        "category": "Productivity"
+      }
+    }
+  }
+}

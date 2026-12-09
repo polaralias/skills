@@ -4,7 +4,7 @@ description: Use when the user asks to create or maintain durable repository-loc
 license: Proprietary integration guidance; Apache-2.0 producer resources and MIT Mermaid runtime. license.txt and NOTICE.md define scopes
 metadata:
   author: James Whelan
-  version: 6.4.1
+  version: 6.4.2
   updated: '2026-11-27'
 ---
 
@@ -31,7 +31,7 @@ Historical RKE/QTK/DDD references in the bundled workflow mean EWF's knowledge, 
 
 ## Upstream maintenance and qualification
 
-Preserve producer resources as binary Git inputs (`-text`): exact hashes include original line endings. Build distribution archives with `python scripts/package_skill.py --skill skills/engineering/repo-task-lifecycle --output <new-zip-path> --test` from the catalogue root. This verifies every recorded resource and runs the suite from the extracted delivered ZIP; checkout-only tests cannot establish archive fidelity.
+Preserve producer resources as binary Git inputs (`-text`): exact hashes include original line endings. Build distribution archives with `python scripts/package_skill.py --skill plugins/engineering/skills/repo-task-lifecycle --output <new-zip-path> --test` from the catalogue root. This verifies every recorded resource and runs the suite from the extracted delivered ZIP; checkout-only tests cannot establish archive fidelity.
 
 When changing the OKF producer, update this active package in the same work slice. From the catalogue root, run `python scripts/sync_okf_task_skill.py --source <reviewed-okf-checkout> --source-commit <full-git-sha>` and then the same command with `--check`. Every selected resource must match that commit's exact bytes; use a clean checkout with LF preserved when preparing an immutable snapshot. Omitting the commit records working-tree evidence only. This copies only enumerated producer resources, excludes generated package metadata and caches, and applies documented package-location adaptations; it preserves these integration boundaries and the legacy entry point. Review changes before qualification. Update metadata, generated catalogue indexes and release validation together.
 

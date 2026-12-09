@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "meta",
+  "version": "1.0.0",
+  "description": "Skill authoring, evaluation and configuration",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Meta",
+        "shortDescription": "Skill authoring, evaluation and configuration",
+        "developerName": "Polaralias",
+        "category": "Productivity"
+      }
+    }
+  }
+}

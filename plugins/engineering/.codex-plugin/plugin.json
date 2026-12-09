@@ -1,0 +1,15 @@
+{
+  "name": "engineering",
+  "version": "1.0.0",
+  "description": "Repository setup, task tracking and repository tooling",
+  "author": {
+    "name": "James Whelan / polaralias"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Engineering",
+    "shortDescription": "Repository setup, task tracking and repository tooling",
+    "developerName": "Polaralias",
+    "category": "Productivity"
+  }
+}
