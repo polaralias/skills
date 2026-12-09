@@ -34,7 +34,7 @@ The repository packages skills as portable folders with:
 
 Active skills live in `plugins/<category>/skills/<skill>/`. Engineering Workflow keeps its own package at `plugins/ewf`. The flat `archive/` tree preserves retired packages outside active discovery, while `future-consideration/` holds ideas and drafts that are not yet packaged for active use.
 
-This repository applies its durable repository-link policy when creating or meaningfully updating a Task, Workstream, or typed OKF knowledge document. EWF uses the consuming repository’s own conventions. Governed concepts must form one resolved local graph through meaningful task-to-task, document-to-document, or task-to-document relationships; incoming links count and terminal Tasks remain useful implementation-state evidence. Reserved indexes/logs, Tracker Profiles, runbooks, generated/vendor output, handoffs, sessions, and temporary/scratch material are excluded.
+This repository applies its durable repository-link policy when creating or meaningfully updating a Task, Workstream, or typed OKF knowledge document. EWF uses the consuming repositoryâ€™s own conventions. Governed concepts must form one resolved local graph through meaningful task-to-task, document-to-document, or task-to-document relationships; incoming links count and terminal Tasks remain useful implementation-state evidence. Reserved indexes/logs, Tracker Profiles, runbooks, generated/vendor output, handoffs, sessions, and temporary/scratch material are excluded.
 
 Skill descriptions are routing metadata rather than miniature feature lists. Each starts with observable `Use when` conditions in user vocabulary, states the produced outcome, distinguishes likely sibling collisions where useful, and ends with its shorthand. `python scripts/validate_skill_descriptions.py` enforces that contract and verifies that every active skill has positive and nearest-boundary routing scenarios. Routing scenarios use ordered `expected_skills` lists so a prompt can require a coordinated skill sequence rather than one artificial winner.
 
@@ -228,6 +228,15 @@ codex plugin marketplace add .
 codex plugin add documentation@polaralias-skills
 ```
 
+### Install a full plugin in Claude Code
+
+From the repository root, register the [Claude marketplace](.claude-plugin/marketplace.json) and install a plugin:
+
+```sh
+claude plugin marketplace add .
+claude plugin install documentation@polaralias-skills
+```
+
 ### Select individual skills
 
 In Codex, install the owning plugin and use its skill controls to enable or disable individual skills. This keeps shared plugin references available to skills such as EWF Design.
@@ -255,7 +264,7 @@ When `VERSION` is the canonical release source, draft-release automation should 
 
 - adding, deleting, or renaming a packaged skill is a repo-major bump
 - changing more than one packaged skill in one release is at least a repo-minor bump
-- changing exactly one packaged skill is usually a repo-patch bump unless that skill’s own semver bump is larger
+- changing exactly one packaged skill is usually a repo-patch bump unless that skillâ€™s own semver bump is larger
 
 ## Contributing
 
@@ -263,4 +272,4 @@ For repository workflow, packaging rules, and agent-focussed maintenance context
 
 ## Repository knowledge
 
-- [Documentation map](docs/knowledge/documentation-map.md) — repository reading order and relationship hub.
+- [Documentation map](docs/knowledge/documentation-map.md) â€” repository reading order and relationship hub.
