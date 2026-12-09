@@ -233,7 +233,7 @@ codex plugin add documentation@polaralias-skills
 From the repository root, register the [Claude marketplace](.claude-plugin/marketplace.json) and install a plugin:
 
 ```sh
-claude plugin marketplace add .
+claude plugin marketplace add ./
 claude plugin install documentation@polaralias-skills
 ```
 
